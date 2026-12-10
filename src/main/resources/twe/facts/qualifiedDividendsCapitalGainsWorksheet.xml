@@ -17,7 +17,7 @@
         Choose correct upper income limit for 0% calculations based on filing
         status. Line 6 - Qualified Dividends and Capital Gain Worksheet
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -28,7 +28,7 @@
               </Any>
             </When>
             <Then>
-              <Dollar>49450.00</Dollar>
+              <Dollar>51050.00</Dollar>
             </Then>
           </Case>
           <Case>
@@ -39,7 +39,7 @@
               </Any>
             </When>
             <Then>
-              <Dollar>98900.00</Dollar>
+              <Dollar>102100.00</Dollar>
             </Then>
           </Case>
           <Case>
@@ -47,7 +47,7 @@
               <Dependency path="/isFilingStatusHOH"/>
             </When>
             <Then>
-              <Dollar>66200.00</Dollar>
+              <Dollar>68350.00</Dollar>
             </Then>
           </Case>
         </Switch>
@@ -58,7 +58,7 @@
         Choose correct upper income limit for 15% calculations based on filing status.
         Line 13 - Qualified Dividends and Capital Gain Worksheet
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -66,7 +66,7 @@
               <Dependency path="/isFilingStatusSingle"/>
             </When>
             <Then>
-              <Dollar>545500.00</Dollar>
+              <Dollar>563200.00</Dollar>
             </Then>
           </Case>
           <Case>
@@ -77,7 +77,7 @@
               </Any>
             </When>
             <Then>
-              <Dollar>613700.00</Dollar>
+              <Dollar>633600.00</Dollar>
             </Then>
           </Case>
           <Case>
@@ -85,7 +85,7 @@
               <Dependency path="/isFilingStatusHOH"/>
             </When>
             <Then>
-              <Dollar>579600.00</Dollar>
+              <Dollar>598400.00</Dollar>
             </Then>
           </Case>
           <Case>
@@ -93,7 +93,7 @@
               <Dependency path="/isFilingStatusMFS"/>
             </When>
             <Then>
-              <Dollar>306850.00</Dollar>
+              <Dollar>316800.00</Dollar>
             </Then>
           </Case>
         </Switch>

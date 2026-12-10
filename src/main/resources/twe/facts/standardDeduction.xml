@@ -51,7 +51,7 @@
       <Name>Additional standard deduction multiplier</Name>
       <Description>The amount to add to the standard deduction for each additional item. Rev Proc
         .14 Standard Deduction &#xA7;63(f)</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -62,7 +62,7 @@
               </Any>
             </When>
             <Then>
-              <Dollar>2050</Dollar>
+              <Dollar>2100</Dollar>
             </Then>
           </Case>
           <Case>
@@ -74,7 +74,7 @@
               </Any>
             </When>
             <Then>
-              <Dollar>1650</Dollar>
+              <Dollar>1700</Dollar>
             </Then>
           </Case>
         </Switch>
@@ -95,27 +95,27 @@
       <Name>Married Filing Jointly Standard Deduction</Name>
       <Description>Standard Deduction for filers who are married filing jointly. Rev Proc .15
         Standard Deduction &#xA7;1(j)(2)(A)</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>32200</Dollar>
+        <Dollar>33200</Dollar>
       </Derived>
     </Fact>
     <Fact path="/singleOrMFSStandardDeduction">
       <Name>Single or Married Filing Separately Standard Deduction</Name>
       <Description>Standard Deduction for filers who are married filing separately or single. Rev
         Proc .15 Standard Deduction &#xA7;1(j)(2)(C) &#xA7;1(j)(2)(D)</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>16100</Dollar>
+        <Dollar>16600</Dollar>
       </Derived>
     </Fact>
     <Fact path="/HoHStandardDeduction">
       <Name>HoH Standard Deduction</Name>
       <Description>Standard Deduction for filers who are filing HoH. Rev Proc .15 Standard Deduction
         &#xA7;1(j)(2)(B)</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>24150</Dollar>
+        <Dollar>24925</Dollar>
       </Derived>
     </Fact>
     <Fact path="/filingStatusStandardDeduction">
@@ -169,9 +169,9 @@
       <Description>The alternative amount to use as the standard deduction if a filer can be claimed
         as a dependent. This amount is not used if it exceeds the normal amount of the standard
         deduction.</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>450</Dollar>
+        <Dollar>500</Dollar>
       </Derived>
     </Fact>
     <Fact path="/tentativeMinimumStandardDeduction">

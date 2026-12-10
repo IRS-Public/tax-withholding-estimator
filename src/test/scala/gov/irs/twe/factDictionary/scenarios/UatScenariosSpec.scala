@@ -31,7 +31,7 @@ import scala.math.Fractional.Implicits.infixFractionalOps
 
 class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   val CSV_ROOT: Path = os.pwd / "src" / "test" / "resources" / "csv"
-  val UAT_SHEET: Path = CSV_ROOT / "twe-uat-split-withholdings-2026-04-30.csv"
+  val UAT_SHEET: Path = CSV_ROOT / "TWE_testscenarios.csv"
 
   case class FixtureParam(scenario: scenarios.Scenario)
 
@@ -48,14 +48,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 156000)
     scenario.assertEquals("/agi", 154587)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 17910)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 17739)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 30000)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 14136)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 13665)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 13600)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 11310)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 10839)
     scenario.assertEquals("/qualifiedTipDeduction", 9600)
-    scenario.assertEquals("/totalNonRefundableCredits", 6600)
-    scenario.assertEquals("/totalCtcAndOdc", 6600)
+    scenario.assertEquals("/totalNonRefundableCredits", 6900)
+    scenario.assertEquals("/totalCtcAndOdc", 6900)
     scenario.assertEquals("/overtimeCompensationDeduction", 4600)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 3717)
     scenario.assertEquals("/selfEmploymentTax", 2826)
@@ -65,12 +65,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 10, 2)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 5)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 14455)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 5, -1)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 13955)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 3)
 
     scenario.assertEquals("/additionalMedicareTax", 0)
   }
@@ -83,10 +83,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/taxableIncome", 120870)
     scenario.assertEquals("/standardOrItemizedDeduction", 30000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 30000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 21607)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 24433)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 21368)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 24194)
     // scenario.assertEquals("/totalEndOfYearProjectedWithholding", 16600)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 21607)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 21368)
     scenario.assertEquals("/qualifiedTipDeduction", 0)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalCtcAndOdc", 0)
@@ -100,12 +100,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 113, 22)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 112)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 970)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 1470)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 56, -17)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 56)
   }
 
   // Column R
@@ -114,16 +114,16 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 820000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 10000)
     scenario.assertEquals("/medicalAndDentalExpensesTotal", 3500)
-    scenario.assertEquals("/standardOrItemizedDeduction", 41527)
-    scenario.assertEquals("/taxableIncome", 778473)
+    scenario.assertEquals("/standardOrItemizedDeduction", 42476)
+    scenario.assertEquals("/taxableIncome", 777524)
     scenario.assertEquals("/additionalMedicareTax", 5130)
     scenario.assertEquals("/totalNonRefundableCredits", 5000)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 154000)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 210330)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 207776, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 9327)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 3052)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 9276)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 2980)
   // Manual Pub15 validation - pending multi-year withholding logic
   }
 
@@ -137,12 +137,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/overtimeCompensationDeduction", 6000)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 0)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 8000)
-    scenario.assertEquals("/taxableIncome", 63700)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 8732)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 8732)
+    scenario.assertEquals("/taxableIncome", 63200)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 8451)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 8451)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 13000)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 8732)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1275, -1)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 8451)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1359)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 24200)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -157,10 +157,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/taxableIncome", 236325)
     scenario.assertEquals("/standardOrItemizedDeduction", 19675)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 19675)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 52080)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 53259)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 51317)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 52496)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 64800)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 52080)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 51317)
     scenario.assertEquals("/qualifiedTipDeduction", 0)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalCtcAndOdc", 0)
@@ -173,12 +173,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/additionalMedicareTax", 1179)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 2002, -16)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 278)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 1722, -14)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 271)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 1573, 16)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 111)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 1353, 14)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 108)
   }
 
   // Column U
@@ -187,17 +187,15 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 104000)
     scenario.assertEquals("/agi", 104000)
-    scenario.assertEquals("/taxableIncome", 71800)
+    scenario.assertEquals("/taxableIncome", 70800)
     scenario.assertEquals("/totalCtcAndOdc", 500)
-    scenario.assertOffset("/americanOpportunityCredit", 1000, -100)
-    scenario.assertOffset("/lifetimeLearningCredit", 2000, -650)
-    scenario.assertOffset("/totalRefundableCredits", 1000, -100)
+    scenario.assertEquals("/americanOpportunityCredit", 900)
+    scenario.assertEquals("/educationCreditLimitWorksheetLine7", 1350)
+    scenario.assertEquals("/totalRefundableCredits", 900)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    // Should be 2695, but the differences in the the above credits and totalNonRefundableCredits
-    // appear to result in a different `/taxGap` which affects Line 3.
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3670, -975)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2736)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -217,12 +215,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/netInvestmentIncomeTax", 456)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 16557, -47)
-    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 259, 8)
+    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 16037, -46)
+    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 248, 1)
     scenario.assertEquals(s"/jobs/#$JOB_2_ID/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_2_ID/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#$JOB_2_ID/w4Line4bWithSplitWithholdingStrategy", 15283, 47)
-    scenario.assertOffset(s"/jobs/#$JOB_2_ID/w4Line4cWithSplitWithholdingStrategy", 111, -3)
+    scenario.assertOffset(s"/jobs/#$JOB_2_ID/w4Line4bWithSplitWithholdingStrategy", 14803, 46)
+    scenario.assertOffset(s"/jobs/#$JOB_2_ID/w4Line4cWithSplitWithholdingStrategy", 106, 1)
 
   }
 
@@ -231,11 +229,11 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 5320, -16)
-    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 266, 8)
+    scenario.assertOffset(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 5398, -16)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 248)
     scenario.assertEquals("/incomeTotal", 162000)
     scenario.assertEquals("/agi", 162000)
-    scenario.assertEquals("/taxableIncome", 119570)
+    scenario.assertEquals("/taxableIncome", 118420)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 0)
@@ -246,38 +244,38 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   // Column D
   test("Married filing jointly, salary, 1 child, multiple incomes, car loan interest") { td =>
     val scenario = td.scenario
-    scenario.assertEquals("/agi", 252000)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 35766)
-    scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 0)
+    scenario.assertEquals("/agi", 249000)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 34215)
+    scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 200)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 354)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 112, -1)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 322)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 142)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 88, 1)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 129)
   }
 
   // Column E
   test("Single filer, new job") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 124000)
-    scenario.assertEquals("/taxableIncome", 107900)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
+    scenario.assertEquals("/taxableIncome", 107400)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 3500)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 38)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 37)
   }
 
   // Column F
   test("Single, low wages, 2 dependents") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 22786)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 668)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 618)
     scenario.assertOffset("/totalEndOfYearProjectedWithholding", 455.71, .29)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 990)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 940)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -289,10 +287,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Head of Household, wages only") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 31200)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 708)
-    scenario.assertEquals("/additionalCtc", 3400)
-    scenario.assertOffset("/earnedIncomeCredit", 5771, 6)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 705)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 628)
+    scenario.assertEquals("/additionalCtc", 3600)
+    scenario.assertOffset("/earnedIncomeCredit", 6169, 6)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 627, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -303,13 +301,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   // Column H
   test("Single, Social Security + part-time wages, senior deduction") { td =>
     val scenario = td.scenario
-    scenario.assertEquals("/incomeTotal", 39000)
-    scenario.assertEquals("/agi", 39000)
-    scenario.assertEquals("/taxableIncome", 14850)
+    scenario.assertEquals("/incomeTotal", 57950)
+    scenario.assertEquals("/agi", 57950)
+    scenario.assertEquals("/taxableIncome", 33250)
     scenario.assertEquals("/totalNonRefundableCredits", 1000)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 993)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 8050)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 469)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 10850)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
   }
 
@@ -318,20 +316,20 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/agi", 49328)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 3346)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3337)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3269)
     scenario.assertEquals("/selfEmploymentTax", 2543)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 12182, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 147)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 146)
   }
 
   // Column J
   test("Single, wages + dividends + interest + student loan interest") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 51300)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 3619)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 733)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 3551)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 750)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 4500)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -341,7 +339,7 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, low wages, no dependents, EITC eligible") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 15600)
-    scenario.assertOffset("/earnedIncomeCredit", 300, 1)
+    scenario.assertOffset("/earnedIncomeCredit", 348, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
@@ -354,22 +352,22 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, wages + overtime income") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 98800)
-    scenario.assertEquals("/taxableIncome", 75700)
+    scenario.assertEquals("/taxableIncome", 75200)
     scenario.assertEquals("/overtimeCompensationDeduction", 7000)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 11372)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 11091)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7000)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 7)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 5)
   }
 
   // Column M
   test("Single, wages + tip income") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 98800)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 7412)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 7131)
     scenario.assertEquals("/qualifiedTipDeduction", 25000)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 537)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 589)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 25000)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -379,13 +377,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, wages + short term gains + investment income") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 138000)
-    scenario.assertEquals("/taxableIncome", 121900)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 21584)
+    scenario.assertEquals("/taxableIncome", 121400)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 21225)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 34000)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 68)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 65)
   }
 
   // Column O
@@ -393,12 +391,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 131000)
     scenario.assertEquals("/agi", 131000)
-    scenario.assertEquals("/taxableIncome", 109500)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 18878)
+    scenario.assertEquals("/taxableIncome", 109000)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 18522)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 15600)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 18878)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 18878)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 18522)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 18522)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 5400)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
@@ -406,7 +404,7 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 21600)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 23)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 20)
   }
 
   // Column P
@@ -414,18 +412,18 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 682000)
     scenario.assertEquals("/agi", 667000)
-    scenario.assertEquals("/taxableIncome", 648871)
+    scenario.assertEquals("/taxableIncome", 648139)
     scenario.assertEquals("/totalNonRefundableCredits", 5000)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 3708)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 760)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 187842)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 186573)
     // Manual Pub15 validation - pending multi-year withholding logic
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 52971)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 52739)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1552)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1530)
   }
 
   // Column Q
@@ -434,16 +432,16 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/incomeTotal", 682000)
     scenario.assertEquals("/agi", 667000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 10000)
-    scenario.assertEquals("/taxableIncome", 648871)
+    scenario.assertEquals("/taxableIncome", 648139)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 760)
     scenario.assertEquals("/additionalMedicareTax", 3708)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 187842)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 183374)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 186573)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 182105)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 52971)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 52739)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1552)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1530)
     // Manual Pub15 validation - pending multi-year withholding logic
   }
 
@@ -452,13 +450,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 57200)
     scenario.assertEquals("/agi", 53850)
-    scenario.assertEquals("/taxableIncome", 37750)
+    scenario.assertEquals("/taxableIncome", 37250)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 271, 1)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 292)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 3350)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -469,13 +467,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 119000)
     scenario.assertEquals("/agi", 119000)
-    scenario.assertEquals("/taxableIncome", 102900)
+    scenario.assertEquals("/taxableIncome", 102400)
     scenario.assertEquals("/totalNonRefundableCredits", 5000)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4415)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4499)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 15000)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -485,15 +483,15 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Self-employed filer with business credit-eligible expenses") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 134587)
-    scenario.assertEquals("/taxableIncome", 104320)
-    scenario.assertEquals("/standardOrItemizedDeduction", 24150)
+    scenario.assertEquals("/taxableIncome", 103545)
+    scenario.assertEquals("/standardOrItemizedDeduction", 24925)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 6117)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 11451)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 14277)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 10850)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 13676)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 2826)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3661)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4041)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 24470)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -507,20 +505,20 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 1400)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 61)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 49)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 31)
+    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 25)
   }
 
   // Column AA
   test("Single, SS, part time, senior deduction") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 32880)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 314)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 324)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 1170)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 1220)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
     // Scenario-specific assertions
     scenario.assertEquals("/seniorDeduction", 6000)
@@ -536,7 +534,7 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
     // Scenario-specific assertions
-    scenario.assertOffset("/earnedIncomeCredit", 498, 2)
+    scenario.assertOffset("/earnedIncomeCredit", 547, 1)
 
     assert(scenario.graph.get("/cannotZeroOutRefundDueToExcessWithholding").get == true)
   }
@@ -545,11 +543,11 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("SE, Wages, QBI") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 79881)
-    scenario.assertOffset("/totalTaxNetRefundableCredits", 11760, 1)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 11479, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 22305, -1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 209)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 207)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 5576)
   }
 
@@ -557,21 +555,21 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("MFJ, high itemized deductions (mortgage, SALT, charity, medical)") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 269714)
-    scenario.assertOffset("/totalTaxNetRefundableCredits", 31597, 1)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 31156, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 36622)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 39)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 35622)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 30)
   }
 
   // Column AF
   test("Single, salary, full deduction") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 52000)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 3097)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 143)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 3023)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 156)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 8050)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 8100)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
   }
 
@@ -579,20 +577,20 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, salary, partial deduction, standard") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 112000)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 14529)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 14237)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 5830)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 49)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 5880)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 39)
   }
 
   // Column AH
   test("Single, pension, SS, partial deduction, standard") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 100800)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 11911)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 2494)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 34298)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 11619)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 2786)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 34248)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 0)
   }
@@ -606,14 +604,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/taxableIncome", 29300)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 15000)
     scenario.assertEquals("/seniorDeduction", 6000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3271)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 3271)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 3271)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3263)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 3263)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 3263)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 4800)
 
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 1526)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 1534)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 14600)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 14100)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 0)
   }
 
@@ -621,21 +619,21 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("MFJ, salary, full deduction, standard") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 81500)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 4505)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 296)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 10150)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 0)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 4363)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 324)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 10200)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
   }
 
   // Column AM
   test("HH, pension, partial deduction, standard") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 84000)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 1279)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 5346)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 966)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine3WithSplitWithholdingStrategy", 5565)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 9560)
+    scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4bWithSplitWithholdingStrategy", 9660)
     scenario.assertEquals(s"/pensions/#${JOB_1_ID}/w4pLine4cWithSplitWithholdingStrategy", 0)
   }
 
@@ -654,10 +652,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 78000)
     scenario.assertEquals("/agi", 78000)
-    scenario.assertEquals("/taxableIncome", 51900)
+    scenario.assertEquals("/taxableIncome", 51400)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalRefundableCredits", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 493)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 562, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 10000)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -668,14 +666,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 156000)
     scenario.assertEquals("/agi", 156000)
-    scenario.assertEquals("/taxableIncome", 130500)
+    scenario.assertEquals("/taxableIncome", 130000)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/qualifiedTipDeduction", 9400)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 9400)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 96)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 92)
   }
 
   // Column AR
@@ -683,14 +681,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 186000)
     scenario.assertEquals("/agi", 186000)
-    scenario.assertEquals("/taxableIncome", 153500)
+    scenario.assertEquals("/taxableIncome", 153000)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/qualifiedTipDeduction", 16400)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 16400)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 167)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 162)
   }
 
   // Column AS
@@ -698,7 +696,7 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 260000)
     scenario.assertEquals("/agi", 260000)
-    scenario.assertEquals("/taxableIncome", 215800)
+    scenario.assertEquals("/taxableIncome", 214800)
     scenario.assertEquals("/totalNonRefundableCredits", 0)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 90)
@@ -708,12 +706,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7200)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 343)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 335)
 
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4bWithSplitWithholdingStrategy", 4800)
-    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 114)
+    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 112)
   }
 
   // Column AT
@@ -722,19 +720,19 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/incomeTotal", 360000)
     scenario.assertEquals("/agi", 360000)
     scenario.assertEquals("/taxableIncome", 301000)
-    scenario.assertEquals("/totalNonRefundableCredits", 4400)
+    scenario.assertEquals("/totalNonRefundableCredits", 4600)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 990)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
     scenario.assertEquals("/qualifiedTipDeduction", 19000)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2198)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2549)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 16080)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 15480)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line3WithSplitWithholdingStrategy", 1466)
+    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line3WithSplitWithholdingStrategy", 1699)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4bWithSplitWithholdingStrategy", 10720)
+    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4bWithSplitWithholdingStrategy", 10320)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
   }
 
@@ -743,14 +741,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 186000)
     scenario.assertEquals("/agi", 181000)
-    scenario.assertEquals("/taxableIncome", 134950)
-    scenario.assertEquals("/totalNonRefundableCredits", 4400)
+    scenario.assertEquals("/taxableIncome", 134175)
+    scenario.assertEquals("/totalNonRefundableCredits", 4600)
     scenario.assertEquals("/totalRefundableCredits", 0)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
     scenario.assertEquals("/qualifiedTipDeduction", 21900)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 11481)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 12192)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 26900)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -767,9 +765,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
 
       scenario.assertEquals("/agi", 156000)
       scenario.assertEquals("/overtimeCompensationDeduction", 9400)
-      scenario.assertEquals("/taxableIncome", 130500)
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 23918)
-      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 324)
+      scenario.assertEquals("/taxableIncome", 130000)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 23559)
+      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 380)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 9400)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -782,12 +780,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
       val scenario = td.scenario
       scenario.assertEquals("/agi", 254650)
       scenario.assertEquals("/overtimeCompensationDeduction", 2100)
-      scenario.assertEquals("/taxableIncome", 236450)
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 52660)
+      scenario.assertEquals("/taxableIncome", 235950)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 51737)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7450)
-      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 12)
+      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 10)
     }
   }
 
@@ -797,12 +795,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
       val scenario = td.scenario
       scenario.assertEquals("/agi", 186000)
       scenario.assertEquals("/overtimeCompensationDeduction", 3900)
-      scenario.assertEquals("/taxableIncome", 166000)
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 32438)
+      scenario.assertEquals("/taxableIncome", 165500)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 32079)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 3900)
-      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 95)
+      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 92)
     }
   }
 
@@ -812,9 +810,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
       val scenario = td.scenario
       scenario.assertEquals("/agi", 186000)
       scenario.assertEquals("/overtimeCompensationDeduction", 7500)
-      scenario.assertEquals("/taxableIncome", 146300)
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 21610)
-      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 107)
+      scenario.assertEquals("/taxableIncome", 145300)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 21049)
+      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 209)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7500)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -827,12 +825,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
       val scenario = td.scenario
       scenario.assertEquals("/agi", 356000)
       scenario.assertEquals("/overtimeCompensationDeduction", 14400)
-      scenario.assertEquals("/taxableIncome", 309400)
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 60406)
+      scenario.assertEquals("/taxableIncome", 308400)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 59688)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 14400)
-      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 681)
+      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 670)
     }
   }
 
@@ -840,9 +838,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("HH, 1 job, tips and OT") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 156000)
-    scenario.assertEquals("/taxableIncome", 98050)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 12278)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3271)
+    scenario.assertEquals("/taxableIncome", 97275)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 11771)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3468)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 33800)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -854,9 +852,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 156000)
     scenario.assertEquals("/overtimeCompensationDeduction", 0)
 
-    scenario.assertEquals("/taxableIncome", 139900)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 24253)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 820)
+    scenario.assertEquals("/taxableIncome", 139400)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 23794)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1004)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -866,22 +864,22 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, phasedout deduction") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 104000)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 12472)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 12191)
     scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 7200)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7200)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 611)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 528)
   }
 
   // Column BF
   test("Single, zero deduction") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 152000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 25214)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 24855)
     scenario.assertEquals("/studentLoanInterestDeduction", 0)
     scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3512)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3815)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 2000)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -891,21 +889,21 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("MFS, phased out, no SSN, CTC") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 104000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 12472)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 12191)
     scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 7200)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7200)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 50)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 43)
   }
 
   // Column BH
   test("MFJ, max amount deduction") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 104000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 6923)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 6787)
     scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 10000)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 629)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 654)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 10000)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -915,22 +913,22 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("HH,  phased out deduction, CTC, QBI") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 172587)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 25520)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 25035)
     scenario.assertEquals("/qualifiedPersonalVehicleLoanInterestDeduction", 0)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 3717)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 14870)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 260)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 244)
   }
 
   // Column BK
   test("Single, one child, non-refundable") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 52000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 4063)
-    scenario.assertEquals("/totalCtcAndOdc", 2200)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4060)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3995)
+    scenario.assertEquals("/totalCtcAndOdc", 2300)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3992)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -942,10 +940,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, one child, refundable partial") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 38429)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 2431)
-    scenario.assertEquals("/totalCtcAndOdc", 2200)
-    scenario.assertEquals("/earnedIncomeCredit", 2104)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4060)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 2363)
+    scenario.assertEquals("/totalCtcAndOdc", 2300)
+    scenario.assertEquals("/earnedIncomeCredit", 2373)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3992)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -959,9 +957,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 31729)
     scenario.assertEquals("/tentativeTaxFromTaxableIncome", 0)
     scenario.assertEquals("/totalCtcAndOdc", 0)
-    scenario.assertEquals("/additionalCtc", 5100)
-    scenario.assertEquals("/earnedIncomeCredit", 6700)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1310)
+    scenario.assertEquals("/additionalCtc", 5389)
+    scenario.assertOffset("/earnedIncomeCredit", 7179, -1)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1210)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 6700)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -973,10 +971,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("HH,1 child, non-refundable") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 52000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 2991)
-    scenario.assertEquals("/totalCtcAndOdc", 1941)
-    scenario.assertEquals("/totalRefundableCredits", 259)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2988)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 2884)
+    scenario.assertEquals("/totalCtcAndOdc", 1834)
+    scenario.assertOffset("/totalRefundableCredits", 666, 4)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2884)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -986,13 +984,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("MFS, 2 child, no SSN") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 52000)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 4063)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3995)
     scenario.assertEquals("/totalCtcAndOdc", 0)
-    scenario.assertEquals("/totalRefundableCredits", 0)
+    scenario.assertOffset("/totalRefundableCredits", 200, 4)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 10)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1)
   }
 
   // Column BQ
@@ -1001,14 +999,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
 
     // CSV has $3,532 for SE tax deduction (7065/2 rounded down) where as we have 3,533 (7065/2 rounded up)
     scenario.assertOffset("/agi", 176467, 1)
-    scenario.assertEquals("/taxableIncome", 151074)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 35921)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 28856)
+    scenario.assertEquals("/taxableIncome", 150574)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 35562)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 28497)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 7065)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 7007, 4)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 9759, 4)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 37174)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -1021,15 +1019,15 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
 
     scenario.assertEquals("/agi", 130836)
-    scenario.assertEquals("/taxableIncome", 114569)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
+    scenario.assertEquals("/taxableIncome", 114069)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 167)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 20222)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 20095)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 19863)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 19736)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 127)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4304, 2)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 7056, 2)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 669)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -1040,15 +1038,15 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, 1k QBI, under threshold") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 131022)
-    scenario.assertEquals("/taxableIncome", 114522)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
+    scenario.assertEquals("/taxableIncome", 114022)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 400)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 20083)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 20238)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 19724)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 19879)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 155)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 4154, -7)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 6906, -6)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 622)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -1058,37 +1056,37 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("Single, 10k QBI, over low threshold") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 224866)
-    scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 1789)
-    scenario.assertEquals("/taxableIncome", 206977)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 42689)
+    scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 1973)
+    scenario.assertEquals("/taxableIncome", 206293)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 41869)
     scenario.assertEquals("/selfEmploymentTax", 268)
     scenario.assertEquals("/additionalMedicareTax", 218)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 43175)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 42355)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 8077)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 7893)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 750)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 493)
   }
 
   // Column BU
   test("Single, QBI, over high threshold") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 299732)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
-    scenario.assertEquals("/taxableIncome", 283232)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
+    scenario.assertEquals("/taxableIncome", 282732)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 400)
     scenario.assertEquals("/selfEmploymentTax", 536)
     scenario.assertEquals("/additionalMedicareTax", 436)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
-    scenario.assertOffset("/tentativeTaxNetNonRefundableCredits", 67900, 1)
-    scenario.assertOffset("/totalTaxNetRefundableCredits", 68872, 1)
+    scenario.assertOffset("/tentativeTaxNetNonRefundableCredits", 66713, 0)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 67685, 0)
 
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 69332)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 417)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 35)
   }
 
   // Column BV
@@ -1096,15 +1094,15 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     // CSV has $3,532 for SE tax deduction (7065/2 rounded down) where as we have 3,533 (7065/2 rounded up)
     scenario.assertOffset("/agi", 254467, 1)
-    scenario.assertEquals("/taxableIncome", 212974)
+    scenario.assertEquals("/taxableIncome", 211974)
     scenario.assertOffset("/qualifiedBusinessIncomeDeduction", 9293, 1)
-    scenario.assertEquals("/standardOrItemizedDeduction", 32200)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 29710)
+    scenario.assertEquals("/standardOrItemizedDeduction", 33200)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 28817)
     scenario.assertEquals("/selfEmploymentTax", 7065)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
     scenario.assertEquals("/additionalMedicareTax", 38)
-    scenario.assertOffset("/totalTaxNetRefundableCredits", 36813, -1)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 864, 1)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 35920, 0)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1722, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 37174)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -1114,19 +1112,19 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("HH, partial QBI, over low threshold") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 287330)
-    scenario.assertEquals("/taxableIncome", 260310)
-    scenario.assertEquals("/standardOrItemizedDeduction", 24150)
-    scenario.assertOffset("/qualifiedBusinessIncomeDeduction", 2870, 1)
+    scenario.assertEquals("/taxableIncome", 257985)
+    scenario.assertEquals("/standardOrItemizedDeduction", 24925)
+    scenario.assertOffset("/qualifiedBusinessIncomeDeduction", 4420, 0)
     scenario.assertEquals("/selfEmploymentTax", 1339)
     scenario.assertEquals("/netInvestmentIncomeTax", 1140)
     scenario.assertEquals("/additionalMedicareTax", 488)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 76460)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 74910)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
 
-    scenario.assertOffset("/tentativeTaxNetNonRefundableCredits", 55870, -3)
-    scenario.assertOffset("/tentativeTaxFromTaxableIncome", 58070, -3)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 58069, -2)
+    scenario.assertOffset("/tentativeTaxNetNonRefundableCredits", 53879, 0)
+    scenario.assertOffset("/tentativeTaxFromTaxableIncome", 56379, 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 56379)
 
     assert(scenario.graph.get("/cannotZeroOutRefundDueToExcessWithholding").get == true)
   }
@@ -1135,14 +1133,14 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("MFS, partial QBI, over high threshold") { td =>
     val scenario = td.scenario
     scenario.assertEquals("/agi", 357330)
-    scenario.assertEquals("/taxableIncome", 340830)
+    scenario.assertEquals("/taxableIncome", 340330)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 400)
     scenario.assertEquals("/additionalMedicareTax", 1163)
     scenario.assertEquals("/selfEmploymentTax", 1339)
     scenario.assertEquals("/netInvestmentIncomeTax", 3800)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 88060)
-    scenario.assertOffset("/totalTaxNetRefundableCredits", 94362, -1)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 48471, 1)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 86872)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 93174, 0)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 49214, 1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 148930)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
   }
@@ -1153,9 +1151,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 530000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 9000)
 
-    scenario.assertEquals("/taxableIncome", 513900)
+    scenario.assertEquals("/taxableIncome", 513400)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1601)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1219)
   }
 
   // Column CA
@@ -1165,8 +1163,8 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/stateAndLocalTaxDeduction", 32900)
     scenario.assertEquals("/taxableIncome", 497100)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 8750)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 720)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7975)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 680)
   }
 
   // Column CB
@@ -1175,7 +1173,7 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 500000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 40400)
     scenario.assertEquals("/taxableIncome", 459600)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 102684)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 101158)
     scenario.assertEquals("/standardOrItemizedDeduction", 40400)
     scenario.assertEquals("/additionalMedicareTax", 2700)
     scenario.assertEquals("/selfEmploymentTax", 0)
@@ -1183,8 +1181,8 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 109000)
 
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 8200)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 711)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7200)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 616)
   }
 
   // Column CC
@@ -1193,13 +1191,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 230000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 35000)
     scenario.assertEquals("/taxableIncome", 195000)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 32324)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 31983)
     scenario.assertEquals("/standardOrItemizedDeduction", 35000)
 
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 2800)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 777)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 1800)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 762)
 
   }
 
@@ -1208,18 +1206,18 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/agi", 634000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 10000)
-    scenario.assertEquals("/taxableIncome", 601800)
-    scenario.assertEquals("/standardOrItemizedDeduction", 32200)
+    scenario.assertEquals("/taxableIncome", 600800)
+    scenario.assertEquals("/standardOrItemizedDeduction", 33200)
 
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 451, 20)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 397)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 180, -10)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 159)
   }
 
   // Column CE
@@ -1233,13 +1231,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
 
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 2002, -16)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 322, 18)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 1722, -14)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 314)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 1573, 16)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 129, -9)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 1353, 14)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 126)
   }
 
   // Column CF
@@ -1247,9 +1245,9 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/agi", 412000)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 5000)
-    scenario.assertEquals("/taxableIncome", 395900)
-    scenario.assertEquals("/standardOrItemizedDeduction", 16100)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 110148)
+    scenario.assertEquals("/taxableIncome", 395400)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 108730)
     scenario.assertEquals("/additionalMedicareTax", 2583)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
@@ -1258,12 +1256,12 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 420, -83)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 415)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 420, 40)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 415)
   }
 
   // Column CJ
@@ -1278,20 +1276,20 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
       scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 3717)
       scenario.assertEquals("/overtimeCompensationDeduction", 3350)
       assert(scenario.graph.get("/ctcEligibleDependents").value.get === 3) // This is calculated from multiple rows
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 14431)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 13940)
 
       // Pending spreadsheet update: it expects 2505 which appears to do using
       // the old strategy of using the standard witholding amount of 270.19
-      scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2089, 416)
+      scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2369, -1)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
 
       // Pending spreadsheet update: it expects 724 which appears to do using
       // the old strategy of using the standard witholding amount of  78.08
-      scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 1045, -321)
+      scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 1184)
       scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-      scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 13205)
+      scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 12705)
       scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
     }
   }
@@ -1304,13 +1302,13 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
       scenario.assertEquals("/agi", 155000)
       scenario.assertEquals("/overtimeCompensationDeduction", 7250)
       assert(scenario.graph.get("/ctcEligibleDependents").value.get === 2) // This is calculated from multiple rows
-      scenario.assertEquals("/taxableIncome", 123600)
-      scenario.assertEquals("/totalTaxNetRefundableCredits", 16051)
+      scenario.assertEquals("/taxableIncome", 122825)
+      scenario.assertEquals("/totalTaxNetRefundableCredits", 15366)
 
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
       scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 7250)
-      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 32)
+      scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 16)
     }
   }
 
@@ -1320,10 +1318,10 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 137000)
     scenario.assertEquals("/agi", 106505)
-    scenario.assertEquals("/taxableIncome", 85354)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 14484)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 13495)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 13495)
+    scenario.assertEquals("/taxableIncome", 84854)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 14203)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 13214)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 13214)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 13000)
     scenario.assertEquals("/overtimeCompensationDeduction", 3750)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 1301)
@@ -1332,7 +1330,7 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 28546)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 49)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 47)
 
   }
 
@@ -1345,16 +1343,16 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/stateAndLocalTaxDeduction", 9500)
     scenario.assertEquals("/medicalAndDentalExpensesTotal", 3100)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 2600)
-    scenario.assertEquals("/totalNonRefundableCredits", 2200)
-    scenario.assertEquals("/totalCtcAndOdc", 2200)
+    scenario.assertEquals("/totalNonRefundableCredits", 2300)
+    scenario.assertEquals("/totalCtcAndOdc", 2300)
     scenario.assertEquals("/qualifiedMortgageInsurancePremiumDeductionTotal", 1320)
     scenario.assertEquals("/taxableIncome", 30840)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3451)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 1251)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 1251)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2447)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 3443)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 943, -4)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 1143)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 2803, 5)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 5060)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 4560)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
     // Manual Pub15 validation - pending multi-year withholding logic
   }
@@ -1364,32 +1362,28 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 167000)
     scenario.assertEquals("/agi", 163114)
-    scenario.assertEquals("/taxableIncome", 111828)
+    scenario.assertEquals("/taxableIncome", 110778)
     scenario.assertEquals("/selfEmploymentTax", 7771)
     scenario.assertEquals("/seniorDeduction", 5213)
-    scenario.assertEquals("/totalCtcAndOdc", 2200)
+    scenario.assertEquals("/totalCtcAndOdc", 2300)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 9500)
-    scenario.assertOffset(
-      "/adoptionCreditNonRefundable",
-      11826,
-      724,
-    ) // Pending spreadsheet update
+    scenario.assertEquals("/adoptionCreditNonRefundable", 11154)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 10223)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 14026)
-    scenario.assertEquals("/totalRefundableCredits", 5120)
-    scenario.assertOffset("/totalNonRefundableCredits", 14026, 724)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 2651)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 13454)
+    scenario.assertEquals("/totalRefundableCredits", 5280)
+    scenario.assertOffset("/totalNonRefundableCredits", 13454, 0)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 2491)
 
     // Should be 2544, but the differences in the adoptionCreditNonRefundable and totalNonRefundableCredits
     // appear to result in a different `/taxGap` which affects Line 3.
-    scenario.assertOffset(s"/jobs/#$JOB_1_ID/w4Line3WithSplitWithholdingStrategy", 1980, 564)
+    scenario.assertOffset(s"/jobs/#$JOB_1_ID/w4Line3WithSplitWithholdingStrategy", 1880, 969)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4cWithSplitWithholdingStrategy", 0)
     // Should be 3649, but the differences in the adoptionCreditNonRefundable and totalNonRefundableCredits
     // appear to result in a different `/taxGap` which affects Line 3.
-    scenario.assertOffset(s"/pensions/#$JOB_2_ID/w4pLine3WithSplitWithholdingStrategy", 3315, 334)
-    scenario.assertEquals(s"/pensions/#$JOB_2_ID/w4pLine4aWithSplitWithholdingStrategy", 32028)
+    scenario.assertEquals(s"/pensions/#$JOB_2_ID/w4pLine3WithSplitWithholdingStrategy", 3288)
+    scenario.assertEquals(s"/pensions/#$JOB_2_ID/w4pLine4aWithSplitWithholdingStrategy", 31978)
     scenario.assertEquals(s"/pensions/#$JOB_2_ID/w4pLine4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/pensions/#$JOB_2_ID/w4pLine4cWithSplitWithholdingStrategy", 0)
   }
@@ -1401,11 +1395,11 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/agi", 282314)
     scenario.assertEquals("/taxableIncome", 225503)
     scenario.assertEquals("/standardOrItemizedDeduction", 42588)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 39317)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 38839)
     scenario.assertEquals("/stateAndLocalTaxDeduction", 28000)
     scenario.assertEquals("/qualifiedBusinessIncomeDeduction", 14223)
     scenario.assertEquals("/selfEmploymentTax", 7771)
-    scenario.assertEquals("/totalCtcAndOdc", 6600)
+    scenario.assertEquals("/totalCtcAndOdc", 6900)
     scenario.assertEquals("/netInvestmentIncomeTax", 1228)
     scenario.assertEquals("/studentLoanInterestDeduction", 0)
     scenario.assertEquals("/seniorDeduction", 0)
@@ -1414,22 +1408,22 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/overtimeCompensationDeduction", 0)
     scenario.assertEquals("/medicalAndDentalExpensesTotal", 0)
     scenario.assertEquals("/earnedIncomeCredit", 0)
-    scenario.assertEquals("/adoptionCreditRefundable", 10240)
-    scenario.assertEquals("/adoptionCreditNonRefundable", 5696)
-    scenario.assertEquals("/totalNonRefundableCredits", 12296)
-    scenario.assertEquals("/totalRefundableCredits", 10240)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 27021)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", 25780)
+    scenario.assertEquals("/adoptionCreditRefundable", 10560)
+    scenario.assertEquals("/adoptionCreditNonRefundable", 11396)
+    scenario.assertEquals("/totalNonRefundableCredits", 18296)
+    scenario.assertEquals("/totalRefundableCredits", 10560)
+    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 20543)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 18982)
 
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 70503)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 3752)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 71503)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 17, 1)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0, 0)
 
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 3002)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 14, -1)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 0, 0)
     // Manual Pub15 validation - pending multi-year withholding logic
   }
 
@@ -1446,19 +1440,19 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/adoptionCreditRefundable", 0)
     scenario.assertEquals("/adoptionCreditNonRefundable", 0)
     scenario.assertEquals("/qualifiedMortgageInsurancePremiumDeductionTotal", 0)
-    scenario.assertEquals("/taxableIncome", 734069)
-    scenario.assertOffset("/totalTaxNetRefundableCredits", 225144, -1)
-    scenario.assertEquals("/tentativeTaxNetNonRefundableCredits", 194463)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 194463)
+    scenario.assertEquals("/taxableIncome", 732950)
+    scenario.assertOffset("/totalTaxNetRefundableCredits", 222727, -1)
+    scenario.assertOffset("/tentativeTaxNetNonRefundableCredits", 192046, -1)
+    scenario.assertOffset("/tentativeTaxFromTaxableIncome", 192046, -1)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 276269)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 276150)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1406)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 1384)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 703)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 692)
     // Manual Pub15 validation - pending multi-year withholding logic
   }
 
@@ -1467,21 +1461,21 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     val scenario = td.scenario
     scenario.assertEquals("/incomeTotal", 100000)
     scenario.assertEquals("/agi", 100000)
-    scenario.assertEquals("/taxableIncome", 67800)
-    scenario.assertEquals("/standardOrItemizedDeduction", 32200)
-    scenario.assertEquals("/totalRefundableCredits", 10240)
-    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 7643)
-    scenario.assertEquals("/totalCtcAndOdc", 6600)
-    scenario.assertEquals("/adoptionCreditRefundable", 10240)
-    scenario.assertEquals("/adoptionCreditNonRefundable", 1043)
+    scenario.assertEquals("/taxableIncome", 66800)
+    scenario.assertEquals("/standardOrItemizedDeduction", 33200)
+    scenario.assertEquals("/totalRefundableCredits", 10560)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 7507)
+    scenario.assertEquals("/totalCtcAndOdc", 6900)
+    scenario.assertEquals("/adoptionCreditRefundable", 10560)
+    scenario.assertEquals("/adoptionCreditNonRefundable", 607)
     scenario.assertEquals("/totalEndOfYearProjectedWithholding", 6300)
-    scenario.assertEquals("/totalNonRefundableCredits", 7643)
-    scenario.assertEquals("/totalTaxNetRefundableCredits", -10240)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1980)
+    scenario.assertEquals("/totalNonRefundableCredits", 7507)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", -10560)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 1880)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 1580)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 1480)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
@@ -1491,19 +1485,19 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
   test("MFJ, multiple incomes") { td =>
     val scenario = td.scenario
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 59146)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 59096)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 799, -1)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 792)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 635)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 630)
 
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 908, -1)
+    scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 900)
   }
 
   // Column CS
@@ -1512,38 +1506,38 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 838, -10)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 831, -9)
 
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 59146)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 59096)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 667, -8)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 661, -7)
 
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_3_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 952, -11)
+    scenario.assertOffset(s"/jobs/#${JOB_3_ID}/w4Line4cWithSplitWithholdingStrategy", 944, -10)
   }
 
   // Column CT
   test("MFJ, multiple jobs, 2 jobs stop") { td =>
     val scenario = td.scenario
     // TODO: Should be 1459
-    scenario.assertOffset(s"/jobs/#$JOB_1_ID/w4Line3WithSplitWithholdingStrategy", 1994, -535)
+    scenario.assertOffset(s"/jobs/#$JOB_1_ID/w4Line3WithSplitWithholdingStrategy", 2821, -594)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_1_ID/w4Line4cWithSplitWithholdingStrategy", 0)
 
     // TODO: Should be 1160
-    scenario.assertOffset(s"/jobs/#$JOB_2_ID/w4Line3WithSplitWithholdingStrategy", 1548, -388)
+    scenario.assertOffset(s"/jobs/#$JOB_2_ID/w4Line3WithSplitWithholdingStrategy", 2190, -418)
     scenario.assertEquals(s"/jobs/#$JOB_2_ID/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_2_ID/w4Line4bWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#$JOB_2_ID/w4Line4cWithSplitWithholdingStrategy", 0)
 
     // TODO: Should be 765
-    scenario.assertOffset(s"/jobs/#$JOB_3_ID/w4Line3WithSplitWithholdingStrategy", 997, -232)
+    scenario.assertOffset(s"/jobs/#$JOB_3_ID/w4Line3WithSplitWithholdingStrategy", 1410, -242)
     scenario.assertEquals(s"/jobs/#$JOB_3_ID/w4Line4aWithSplitWithholdingStrategy", 0)
-    scenario.assertEquals(s"/jobs/#$JOB_3_ID/w4Line4bWithSplitWithholdingStrategy", 1650)
+    scenario.assertEquals(s"/jobs/#$JOB_3_ID/w4Line4bWithSplitWithholdingStrategy", 1700)
     scenario.assertEquals(s"/jobs/#$JOB_3_ID/w4Line4cWithSplitWithholdingStrategy", 0)
   }
 }

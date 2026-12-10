@@ -23,7 +23,7 @@
     <Fact path="/maxIncomeForStudentLoanInterestDeduction">
       <Name>Max income for an MFJ filer student loan interest deduction</Name>
       <Description>The maximum MAGI that a taxpayer can have and still receive the Student Loan Interest Deduction</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -31,7 +31,7 @@
               <Dependency path="/isFilingStatusMFJ"/>
             </When>
             <Then>
-              <Dollar>205000</Dollar>
+              <Dollar>210000</Dollar>
             </Then>
           </Case>
           <Case>
@@ -39,7 +39,7 @@
               <True/>
             </When>
             <Then>
-              <Dollar>100000</Dollar>
+              <Dollar>105000</Dollar>
             </Then>
           </Case>
         </Switch>
@@ -51,7 +51,7 @@
         The MAGI at which the student loan interest deduction begins to phase out for MFJ filers.
         Rev Proc 30 Interest on Education Loans &#xA7;221(b)(2)(B)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -59,7 +59,7 @@
               <Dependency path="/isFilingStatusMFJ"/>
             </When>
             <Then>
-              <Dollar>175000</Dollar>
+              <Dollar>180000</Dollar>
             </Then>
           </Case>
           <Case>
@@ -67,7 +67,7 @@
               <True/>
             </When>
             <Then>
-              <Dollar>85000</Dollar>
+              <Dollar>90000</Dollar>
             </Then>
           </Case>
         </Switch>

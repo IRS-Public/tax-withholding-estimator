@@ -18,9 +18,9 @@
       </Derived>
     </Fact>
     <Fact path="/schedule3Line3">
-      <Description>Education credits from Form 8863, line 19</Description>
+      <Description>Education credits from Form 8863, line 19 (nonrefundable AOTC + LLC after the credit limit worksheet)</Description>
       <Derived>
-        <Dependency path="/lifetimeLearningCredit"/>
+        <Dependency path="/educationCreditLimitWorksheetLine7"/>
       </Derived>
     </Fact>
     <Fact path="/schedule3Line4">

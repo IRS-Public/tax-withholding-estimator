@@ -133,11 +133,12 @@
       </Derived>
     </Fact>
     <Fact path="/tentativeMaximumAotcAmount">
-      <Description>Form 8863 Line 1, for all qualifying students</Description>
+      <Description>Form 8863 Line 1, for all qualifying students. 100% of the first $2,000 of
+        qualified expenses plus 25% of the next $2,000 (line 30), capped at $2,500 per student.</Description>
       <Derived>
         <LesserOf>
           <Dependency path="/maxAotcAmountForTaxYear"/>
-          <Dependency path="/aotcQualifiedEducationExpenses"/>
+          <Dependency path="/form8863Line30"/>
         </LesserOf>
       </Derived>
     </Fact>
@@ -322,22 +323,84 @@
       </Derived>
     </Fact>
     <Fact path="/llcAdjustedQualifiedEducationExpenses">
-      <Description>Form 8863 Line 31. The following simplifying assumption was made for user convenience: do not calculate adjusted AOTC expenses based on part 3 of Form 8863</Description>
+      <Description>
+        Form 8863 Line 31. Zero when ineligible for education credits, or when AOTC is claimed
+        and there is only one student (AOTC and LLC cannot be claimed for the same student).
+        Simplifying assumption: do not recalculate LLC expenses from Form 8863 Part III.
+      </Description>
       <Derived>
-        <Dependency path="/llcQualifiedEducationExpenses"/>
+        <Switch>
+          <Case>
+            <When>
+              <Any>
+                <Not>
+                  <Dependency path="/isEligibleForEducationCredits"/>
+                </Not>
+                <All>
+                  <GreaterThan>
+                    <Left>
+                      <Dependency path="/aotcQualifiedEducationExpenses"/>
+                    </Left>
+                    <Right>
+                      <Dollar>0</Dollar>
+                    </Right>
+                  </GreaterThan>
+                  <LessThan>
+                    <Left>
+                      <Dependency path="/qualifyingStudents"/>
+                    </Left>
+                    <Right>
+                      <Int>2</Int>
+                    </Right>
+                  </LessThan>
+                </All>
+              </Any>
+            </When>
+            <Then>
+              <Dollar>0</Dollar>
+            </Then>
+          </Case>
+          <Case>
+            <When>
+              <True/>
+            </When>
+            <Then>
+              <Dependency path="/llcQualifiedEducationExpenses"/>
+            </Then>
+          </Case>
+        </Switch>
       </Derived>
     </Fact>
     <Fact path="/aotcNonRefundablePortion">
       <Description>Form 8863 Line 9. Input on Line 2 of Credit Limit Worksheet</Description>
       <Derived>
-        <Subtract>
-          <Minuend>
-            <Dependency path="/reducedAotcAfterPhaseout"/>
-          </Minuend>
-          <Subtrahends>
-            <Dependency path="/americanOpportunityCredit"/>
-          </Subtrahends>
-        </Subtract>
+        <Switch>
+          <Case>
+            <When>
+              <Not>
+                <Dependency path="/isEligibleForEducationCredits"/>
+              </Not>
+            </When>
+            <Then>
+              <Dollar>0</Dollar>
+            </Then>
+          </Case>
+          <Case>
+            <When>
+              <True/>
+            </When>
+            <Then>
+              <Subtract>
+                <Minuend>
+                  <Dependency path="/reducedAotcAfterPhaseout"/>
+                </Minuend>
+                <Subtrahends>
+                  <Dependency path="/americanOpportunityCredit"/>
+                </Subtrahends>
+              </Subtract>
+            </Then>
+          </Case>
+        </Switch>
       </Derived>
     </Fact>
     <Fact path="/llcCappedExpenses">
@@ -431,6 +494,8 @@
       </Derived>
     </Fact>
     <Fact path="/lifetimeLearningCredit">
+      <Description>Form 8863 Line 18. 20% of qualified LLC expenses, max $2,000, after MAGI phaseout.
+        Not the combined Form 8863 line 19 amount (that is educationCreditLimitWorksheetLine7).</Description>
       <Derived>
         <Switch>
           <Case>
@@ -450,7 +515,7 @@
             <Then>
               <LesserOf>
                 <Dependency path="/maxLlcAmountForTaxYear"/>
-                <Dependency path="/educationCreditLimitWorksheetLine7"/>
+                <Dependency path="/reducedLlcAfterPhaseout"/>
               </LesserOf>
             </Then>
           </Case>

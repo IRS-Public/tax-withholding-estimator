@@ -152,9 +152,9 @@ class PayPeriodCalculationsSpec extends AnyFunSuite with GivenWhenThen with Tabl
     ),
     (
       weekly,
-      "2026-01-01",
-      "2026-12-31",
-      "2026-12-27",
+      "2027-01-01",
+      "2027-12-31",
+      "2027-12-27",
       "",
       Some(1),
       Some(361),

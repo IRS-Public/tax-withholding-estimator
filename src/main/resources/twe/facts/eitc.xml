@@ -297,9 +297,9 @@
         Rev Proc .06 Earned
         Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>8680</Dollar>
+        <Dollar>8960</Dollar>
       </Derived>
     </Fact>
     <Fact path="/phaseInEndsFor1QualifyingChild">
@@ -308,9 +308,9 @@
         Rev Proc .06 Earned
         Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>13020</Dollar>
+        <Dollar>13450</Dollar>
       </Derived>
     </Fact>
     <Fact path="/phaseInEndsFor2OrMoreQualifyingChildren">
@@ -319,9 +319,9 @@
         Rev Proc .06
         Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>18290</Dollar>
+        <Dollar>18880</Dollar>
       </Derived>
     </Fact>
     <Fact path="/maxEitcWith0QualifyingChildren">
@@ -520,7 +520,7 @@
         Rev Proc .06 Earned Income
         Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -546,7 +546,7 @@
                     </Equal>
                   </When>
                   <Then>
-                    <Dollar>10860</Dollar>
+                    <Dollar>11210</Dollar>
                   </Then>
                 </Case>
                 <Case>
@@ -561,7 +561,7 @@
                     </GreaterThanOrEqual>
                   </When>
                   <Then>
-                    <Dollar>23890</Dollar>
+                    <Dollar>24660</Dollar>
                   </Then>
                 </Case>
               </Switch>
@@ -585,7 +585,7 @@
                     </Equal>
                   </When>
                   <Then>
-                    <Dollar>18140</Dollar>
+                    <Dollar>18730</Dollar>
                   </Then>
                 </Case>
                 <Case>
@@ -600,7 +600,7 @@
                     </GreaterThanOrEqual>
                   </When>
                   <Then>
-                    <Dollar>31160</Dollar>
+                    <Dollar>32170</Dollar>
                   </Then>
                 </Case>
               </Switch>
@@ -614,9 +614,9 @@
       <Description>EITC limit with 3 or more children when filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>70244</Dollar>
+        <Dollar>72512</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcSelfLimitWithThreeOrMoreChildren">
@@ -624,9 +624,9 @@
       <Description>EITC limit with 3 or more children when not filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>62974</Dollar>
+        <Dollar>65002</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcMfjLimitWithTwoChildren">
@@ -634,9 +634,9 @@
       <Description>EITC limit with 2 children when filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>65899</Dollar>
+        <Dollar>68029</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcSelfLimitWithTwoChildren">
@@ -644,9 +644,9 @@
       <Description>EITC limit with 2 children when not filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>58629</Dollar>
+        <Dollar>60519</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcMfjLimitWithOneChild">
@@ -654,9 +654,9 @@
       <Description>EITC limit with 1 child when filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>58863</Dollar>
+        <Dollar>60787</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcSelfLimitWithOneChild">
@@ -664,9 +664,9 @@
       <Description>EITC limit with 1 child when not filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>51593</Dollar>
+        <Dollar>53277</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcMfjLimitWithZeroChildren">
@@ -674,9 +674,9 @@
       <Description>EITC limit with 0 children when filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>26820</Dollar>
+        <Dollar>27684</Dollar>
       </Derived>
     </Fact>
     <Fact path="/eitcSelfLimitWithZeroChildren">
@@ -684,9 +684,9 @@
       <Description>EITC limit with 0 children when not filing as MFJ
         Rev Proc .06 Earned Income Credit &#xA7;32(b)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>19540</Dollar>
+        <Dollar>20164</Dollar>
       </Derived>
     </Fact>
     <Fact path="/highestEitcPhaseoutAmount">
@@ -1250,9 +1250,9 @@
       <Description>Whether the TP's Investment Income is low enough for the EITC
         Rev Proc .06 Earned Income Credit &#xA7;32(i)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>12200</Dollar>
+        <Dollar>12600</Dollar>
       </Derived>
     </Fact>
     <Fact path="/belowEitcInvestmentIncomeLimit">

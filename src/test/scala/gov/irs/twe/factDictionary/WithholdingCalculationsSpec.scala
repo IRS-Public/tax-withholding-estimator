@@ -180,7 +180,7 @@ class WithholdingCalculationsSpec extends AnyFunSuite with TableDrivenPropertyCh
       ) =>
         val pensionId = UUID.randomUUID()
         val pensions = Collection(Vector(pensionId))
-        val taxYear = 2026
+        val taxYear = 2027
         val today = Day(s"$taxYear-01-01")
         // given
         val graph = makeGraphWith(
@@ -274,7 +274,7 @@ class WithholdingCalculationsSpec extends AnyFunSuite with TableDrivenPropertyCh
     val job1Id = UUID.randomUUID()
     val job2Id = UUID.randomUUID()
     val jobsCollection = Collection(Vector(job1Id, job2Id))
-    val taxYear = 2026
+    val taxYear = 2027
     val today = Day(s"$taxYear-01-01")
 
     val testParameters = Table(
@@ -326,7 +326,7 @@ class WithholdingCalculationsSpec extends AnyFunSuite with TableDrivenPropertyCh
     val pension1Id = UUID.randomUUID()
     val jobsCollection = Collection(Vector(job1Id))
     val pensionsCollection = Collection(Vector(pension1Id))
-    val taxYear = 2026
+    val taxYear = 2027
     val today = Day(s"$taxYear-01-01")
 
     val testParameters = Table(
@@ -426,7 +426,7 @@ class WithholdingCalculationsSpec extends AnyFunSuite with TableDrivenPropertyCh
   ) {
     val job1Id = UUID.randomUUID()
     val pension1Id = UUID.randomUUID()
-    val taxYear = 2026
+    val taxYear = 2027
     val today = Day(s"$taxYear-01-01")
 
     // TRUE - one job
@@ -500,7 +500,7 @@ class WithholdingCalculationsSpec extends AnyFunSuite with TableDrivenPropertyCh
     // A single all-year monthly job, driven through the real pay-date cascade (conditionForPossibleW4Jobs
     // is not set directly). /overrideDate pins "today" for deterministic remaining pay periods.
     val baseFacts = Seq[(Path, WritableType)](
-      Path("/overrideDate") -> Day("2026-06-18"),
+      Path("/overrideDate") -> Day("2027-06-18"),
       Path("/filingStatus") -> Enum("single", "/filingStatusOptions"),
       Path("/primaryFilerAge65OrOlder") -> false,
       Path("/primaryFilerIsBlind") -> false,

@@ -41,16 +41,16 @@
     </Fact>
     <Fact path="/adoptionMagiPhaseoutThreshold">
       <Description>Phaseout threshold start for MAGI</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>265080</Dollar>
+        <Dollar>273680</Dollar>
       </Derived>
     </Fact>
     <Fact path="/adoptionMagiPhaseoutThresholdEnd">
       <Description>Phaseout threshold end for MAGI</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>305080</Dollar>
+        <Dollar>313680</Dollar>
       </Derived>
     </Fact>
     <Fact path="/isEligibleForAdoptionCredit">
@@ -66,18 +66,18 @@
       </Derived>
     </Fact>
     <Fact path="/maxRefundableAdoptionCreditAmount">
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Multiply>
-          <Dollar>5120</Dollar>
+          <Dollar>5280</Dollar>
           <Dependency path="/adoptionEligibleChildren"/>
         </Multiply>
       </Derived>
     </Fact>
     <Fact path="/maxAdoptionCreditPerChild">
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>17670</Dollar>
+        <Dollar>18250</Dollar>
       </Derived>
     </Fact>
     <Fact path="/adoptionCreditMagi">

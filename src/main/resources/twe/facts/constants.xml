@@ -4,9 +4,9 @@
   <Facts>
     <Fact path="/taxYear">
       <Description>The tax year of the return.</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Int>2026</Int>
+        <Int>2027</Int>
       </Derived>
     </Fact>
     <Fact path="/nextTaxYear">
@@ -45,34 +45,34 @@
       </Derived>
     </Fact>
     <Fact path="/yearStartDate">
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Day>2026-01-01</Day>
+        <Day>2027-01-01</Day>
       </Derived>
     </Fact>
     <Fact path="/yearEndDate">
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Day>2026-12-31</Day>
+        <Day>2027-12-31</Day>
       </Derived>
     </Fact>
     <Fact path="/daysInYear">
       <Description>The number of days in the tax year: 365 or 366.</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Int>365</Int>
       </Derived>
     </Fact>
     <Fact path="/daysInPriorYear">
       <Description>The number of days in the prior tax year: 365 or 366.</Description>
-      <TaxYear>2025</TaxYear>
+      <TaxYear>2026</TaxYear>
       <Derived>
         <Int>365</Int>
       </Derived>
     </Fact>
     <Fact path="/isLeapYear">
       <Description>Whether or not the current tax year is a leap year.</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>

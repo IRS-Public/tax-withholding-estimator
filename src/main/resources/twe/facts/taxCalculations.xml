@@ -227,7 +227,7 @@
       <Description>Tentative tax as reported on line 16 of Form 1040, excluding any qualified dividends or capital gains. Rev Proc .01 Tax Rate Tables
         &#xA7;1(j)(2)(A|B|C|D)
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Round>
           <Switch>
@@ -241,7 +241,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $24,800: 10% of the taxable income -->
+                  <!-- Not over $25,600: 10% of the taxable income -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -249,7 +249,7 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>24800</Dollar>
+                          <Dollar>25600</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -260,7 +260,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $24,800 but not over $100,800: $2,480 plus 12% of the excess over $24,800 -->
+                  <!-- Over $25,600 but not over $104,050: $2,560 plus 12% of the excess over $25,600 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -268,13 +268,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>100800</Dollar>
+                          <Dollar>104050</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>2480</Dollar>
+                        <Dollar>2560</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -282,14 +282,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>24800</Dollar>
+                              <Dollar>25600</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $100,800 but not over $211,400: $11,600 plus 22% of the excess over $100,800 -->
+                  <!-- Over $104,050 but not over $218,250: $11,974 plus 22% of the excess over $104,050 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -297,13 +297,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>211400</Dollar>
+                          <Dollar>218250</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>11600</Dollar>
+                        <Dollar>11974</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -311,15 +311,15 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>100800</Dollar>
+                              <Dollar>104050</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $211,400 but not over $403,550:
-                  $35,932 plus 24% of the excess over $211,400 -->
+                  <!-- Over $218,250 but not over $416,650:
+                  $37,098 plus 24% of the excess over $218,250 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -327,13 +327,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>403550</Dollar>
+                          <Dollar>416650</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>35932</Dollar>
+                        <Dollar>37098</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -341,15 +341,15 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>211400</Dollar>
+                              <Dollar>218250</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $403,550 but not over $512,450:
-                   $82,048 plus 32% of the excess over $403,550  -->
+                  <!-- Over $416,650 but not over $529,100:
+                   $84,714 plus 32% of the excess over $416,650  -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -357,13 +357,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>512450</Dollar>
+                          <Dollar>529100</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>82048</Dollar>
+                        <Dollar>84714</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -371,15 +371,15 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>403550</Dollar>
+                              <Dollar>416650</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $512,450 but not over $768,700:
-                   $116,896 plus 35% of the excess over $512,450  -->
+                  <!-- Over $529,100 but not over $793,650:
+                   $120,698 plus 35% of the excess over $529,100  -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -387,13 +387,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>768700</Dollar>
+                          <Dollar>793650</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>116896</Dollar>
+                        <Dollar>120698</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -401,14 +401,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>512450</Dollar>
+                              <Dollar>529100</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $768,700: $206,583.50 plus 37% of the excess over $768,700 -->
+                  <!-- Over $793,650: $213,290.50 plus 37% of the excess over $793,650 -->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -416,13 +416,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>768700</Dollar>
+                          <Dollar>793650</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>206583.50</Dollar>
+                        <Dollar>213290.50</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -430,7 +430,7 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>768700</Dollar>
+                              <Dollar>793650</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -447,7 +447,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $17,700: 10% of the taxable income -->
+                  <!-- Not over $18,250: 10% of the taxable income -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -455,7 +455,7 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>17700</Dollar>
+                          <Dollar>18250</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -466,7 +466,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $17,700 but not over $67,450: $1,770 plus 12% of the excess over $17,700 -->
+                  <!-- Over $18,250 but not over $69,650: $1,825 plus 12% of the excess over $18,250 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -474,13 +474,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>67450</Dollar>
+                          <Dollar>69650</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>1770</Dollar>
+                        <Dollar>1825</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -488,14 +488,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>17700</Dollar>
+                              <Dollar>18250</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $67,450 but not over $105,700: $7,740 plus 22% of the excess over $67,450  -->
+                  <!-- Over $69,650 but not over $109,100: $7,993 plus 22% of the excess over $69,650  -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -503,13 +503,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>105700</Dollar>
+                          <Dollar>109100</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>7740</Dollar>
+                        <Dollar>7993</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -517,14 +517,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>67450</Dollar>
+                              <Dollar>69650</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $105,700 but not over $201,750: $16,155 plus 24% of the excess over $105,700 -->
+                  <!-- Over $109,100 but not over $208,300: $16,672 plus 24% of the excess over $109,100 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -532,13 +532,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>201750</Dollar>
+                          <Dollar>208300</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>16155</Dollar>
+                        <Dollar>16672</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -546,14 +546,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>105700</Dollar>
+                              <Dollar>109100</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $201,750 but not over $256,200 $39,207 plus 32% of the excess over $201,750-->
+                  <!-- Over $208,300 but not over $264,550 $40,480 plus 32% of the excess over $208,300-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -561,13 +561,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>256200</Dollar>
+                          <Dollar>264550</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>39207</Dollar>
+                        <Dollar>40480</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -575,14 +575,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>201750</Dollar>
+                              <Dollar>208300</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $256,200 but not over $640,600: $56,631 plus 35% of the excess over $256,200-->
+                  <!-- Over $264,550 but not over $640,600: $58,480 plus 35% of the excess over $264,550-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -590,13 +590,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661350</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>56631</Dollar>
+                        <Dollar>58480</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -604,14 +604,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>256200</Dollar>
+                              <Dollar>264550</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $640,600: $191,171 plus 37% of the excess over $640,600-->
+                  <!-- Over $640,600: $197,360 plus 37% of the excess over $640,600-->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -619,13 +619,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661350</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>191171</Dollar>
+                        <Dollar>197360</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -633,7 +633,7 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>640600</Dollar>
+                              <Dollar>661350</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -650,7 +650,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $12,400 10% of the taxable income-->
+                  <!-- Not over $12,800 10% of the taxable income-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -658,7 +658,7 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>12400</Dollar>
+                          <Dollar>12800</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -669,7 +669,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $12,400 but not over $50,400: $1,240 plus 12% of the excess over $12,400-->
+                  <!-- Over $12,800 but not over $52,025: $1,280 plus 12% of the excess over $12,800-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -677,13 +677,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>50400</Dollar>
+                          <Dollar>52025</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>1240</Dollar>
+                        <Dollar>1280</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -691,14 +691,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>12400</Dollar>
+                              <Dollar>12800</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $50,400 but not over $105,700: $5,800 plus 22% of the excess over $50,400-->
+                  <!-- Over $52,025 but not over $109,125: $5,987 plus 22% of the excess over $52,025-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -706,13 +706,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>105700</Dollar>
+                          <Dollar>109125</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>5800</Dollar>
+                        <Dollar>5987</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -720,14 +720,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>50400</Dollar>
+                              <Dollar>52025</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $105,700 but not over $201,775: $17,966 plus 24% of the excess over $105,700-->
+                  <!-- Over $109,125 but not over $208,325: $18,549 plus 24% of the excess over $109,125-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -735,13 +735,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>201775</Dollar>
+                          <Dollar>208325</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>17966</Dollar>
+                        <Dollar>18549</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -749,14 +749,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>105700</Dollar>
+                              <Dollar>109125</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $201,775 but not over $256,225: $41,024 plus 32% of the excess over $201,775-->
+                  <!-- Over $208,325 but not over $264,550: $42,357 plus 32% of the excess over $208,325-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -764,13 +764,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>256225</Dollar>
+                          <Dollar>264550</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>41024</Dollar>
+                        <Dollar>42357</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -778,14 +778,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>201775</Dollar>
+                              <Dollar>208325</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $256,225 but not over $640,600: $58,448 plus 35% of the excess over $256,225-->
+                  <!-- Over $264,550 but not over $661,375: $60,349 plus 35% of the excess over $264,550-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -793,13 +793,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661375</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>58448</Dollar>
+                        <Dollar>60349</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -807,14 +807,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>256225</Dollar>
+                              <Dollar>264550</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $640,600: $192,979.25 plus 37% of the excess over $640,600-->
+                  <!-- Over $661,375: $199,237.75 plus 37% of the excess over $661,375-->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -822,13 +822,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661375</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>192979.25 </Dollar>
+                        <Dollar>199237.75</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -836,7 +836,7 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>640600</Dollar>
+                              <Dollar>661375</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -853,7 +853,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $12,400: 10% of the taxable income-->
+                  <!-- Not over $12,800: 10% of the taxable income-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -861,7 +861,7 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>12400</Dollar>
+                          <Dollar>12800</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -872,7 +872,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $12,400 but not over $50,400: $1,240 plus 12% of the excess over $12,400-->
+                  <!-- Over $12,800 but not over $52,025: $1,280 plus 12% of the excess over $12,800-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -880,13 +880,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>50400</Dollar>
+                          <Dollar>52025</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>1240</Dollar>
+                        <Dollar>1280</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -894,14 +894,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>12400</Dollar>
+                              <Dollar>12800</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $50,400 but not over $105,700: $5,800 plus 22% of the excess over $50,400-->
+                  <!-- Over $52,025 but not over $109,125: $5,987 plus 22% of the excess over $52,025-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -909,13 +909,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>105700</Dollar>
+                          <Dollar>109125</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>5800 </Dollar>
+                        <Dollar>5987</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -923,14 +923,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>50400</Dollar>
+                              <Dollar>52025</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $105,700 but not over $201,775: $17,966 plus 24% of the excess over $105,700-->
+                  <!-- Over $109,125 but not over $208,325: $18,549 plus 24% of the excess over $109,125-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -938,13 +938,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>201775</Dollar>
+                          <Dollar>208325</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>17966</Dollar>
+                        <Dollar>18549</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -952,14 +952,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>105700</Dollar>
+                              <Dollar>109125</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $201,775 but not over $256,225: $41,024 plus 32% of the excess over $201,775-->
+                  <!-- Over $208,325 but not over $264,550: $42,357 plus 32% of the excess over $208,325-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -967,13 +967,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>256225</Dollar>
+                          <Dollar>264550</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>41024</Dollar>
+                        <Dollar>42357</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -981,14 +981,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>201775</Dollar>
+                              <Dollar>208325</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $256,225 but not over $384,350: $58,448 plus 35% of the excess over $256,225-->
+                  <!-- Over $264,550 but not over $396,825: $60,349 plus 35% of the excess over $264,550-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -996,13 +996,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>384350</Dollar>
+                          <Dollar>396825</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>58448</Dollar>
+                        <Dollar>60349</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -1010,14 +1010,14 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>256225</Dollar>
+                              <Dollar>264550</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $384,350 $103,291.75: plus 37% of the excess over $384,350-->
+                  <!-- Over $396,825 $106,645.25: plus 37% of the excess over $396,825-->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -1025,13 +1025,13 @@
                           <Dependency path="/roundedTaxableIncome"/>
                         </Left>
                         <Right>
-                          <Dollar>384350</Dollar>
+                          <Dollar>396825</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>103291.75</Dollar>
+                        <Dollar>106645.25</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -1039,7 +1039,7 @@
                               <Dependency path="/roundedTaxableIncome"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>384350</Dollar>
+                              <Dollar>396825</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -1212,7 +1212,7 @@
     </Fact>
     <Fact path="/tentativeTaxFromTaxableIncomeMinusNetGains">
       <Description>Line 22 Qualified Dividends Capital Gains Worksheet. Required to calculate Form 1040 line 16 when qualified dividends and capital gains are present</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Round>
           <Switch>
@@ -1226,7 +1226,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $24,800: 10% of the taxable income -->
+                  <!-- Not over $25,600: 10% of the taxable income -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1234,7 +1234,7 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>24800</Dollar>
+                          <Dollar>25600</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -1245,7 +1245,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $24,800 but not over $100,800: $2,480 plus 12% of the excess over $24,800 -->
+                  <!-- Over $25,600 but not over $104,050: $2,560 plus 12% of the excess over $25,600 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1253,13 +1253,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>100800</Dollar>
+                          <Dollar>104050</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>2480</Dollar>
+                        <Dollar>2560</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -1267,14 +1267,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>24800</Dollar>
+                              <Dollar>25600</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $100,800 but not over $211,400: $11,600 plus 22% of the excess over $100,800 -->
+                  <!-- Over $104,050 but not over $218,250: $11,974 plus 22% of the excess over $104,050 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1282,13 +1282,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>211400</Dollar>
+                          <Dollar>218250</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>11600</Dollar>
+                        <Dollar>11974</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -1296,15 +1296,15 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>100800</Dollar>
+                              <Dollar>104050</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $211,400 but not over $403,550:
-                  $35,932 plus 24% of the excess over $211,400 -->
+                  <!-- Over $218,250 but not over $416,650:
+                  $37,098 plus 24% of the excess over $218,250 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1312,13 +1312,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>403550</Dollar>
+                          <Dollar>416650</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>35932</Dollar>
+                        <Dollar>37098</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -1326,15 +1326,15 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>211400</Dollar>
+                              <Dollar>218250</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $403,550 but not over $512,450:
-                   $82,048 plus 32% of the excess over $403,550  -->
+                  <!-- Over $416,650 but not over $529,100:
+                   $84,714 plus 32% of the excess over $416,650  -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1342,13 +1342,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>512450</Dollar>
+                          <Dollar>529100</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>82048</Dollar>
+                        <Dollar>84714</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -1356,15 +1356,15 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>403550</Dollar>
+                              <Dollar>416650</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $512,450 but not over $768,700:
-                   $116,896 plus 35% of the excess over $512,450  -->
+                  <!-- Over $529,100 but not over $793,650:
+                   $120,698 plus 35% of the excess over $529,100  -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1372,13 +1372,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>768700</Dollar>
+                          <Dollar>793650</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>116896</Dollar>
+                        <Dollar>120698</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -1386,14 +1386,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>512450</Dollar>
+                              <Dollar>529100</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $768,700: $206,583.50 plus 37% of the excess over $768,700 -->
+                  <!-- Over $793,650: $213,290.50 plus 37% of the excess over $793,650 -->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -1401,13 +1401,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>768700</Dollar>
+                          <Dollar>793650</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>206583.50</Dollar>
+                        <Dollar>213290.50</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -1415,7 +1415,7 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>768700</Dollar>
+                              <Dollar>793650</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -1432,7 +1432,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $17,700: 10% of the taxable income -->
+                  <!-- Not over $18,250: 10% of the taxable income -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1440,7 +1440,7 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>17700</Dollar>
+                          <Dollar>18250</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -1451,7 +1451,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $17,700 but not over $67,450: $1,770 plus 12% of the excess over $17,700 -->
+                  <!-- Over $18,250 but not over $69,650: $1,825 plus 12% of the excess over $18,250 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1459,13 +1459,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>67450</Dollar>
+                          <Dollar>69650</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>1770</Dollar>
+                        <Dollar>1825</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -1473,14 +1473,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>17700</Dollar>
+                              <Dollar>18250</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $67,450 but not over $105,700: $7,740 plus 22% of the excess over $67,450  -->
+                  <!-- Over $69,650 but not over $109,100: $7,993 plus 22% of the excess over $69,650  -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1488,13 +1488,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>105700</Dollar>
+                          <Dollar>109100</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>7740</Dollar>
+                        <Dollar>7993</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -1502,14 +1502,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>67450</Dollar>
+                              <Dollar>69650</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $105,700 but not over $201,750: $16,155 plus 24% of the excess over $105,700 -->
+                  <!-- Over $109,100 but not over $208,300: $16,672 plus 24% of the excess over $109,100 -->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1517,13 +1517,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>201750</Dollar>
+                          <Dollar>208300</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>16155</Dollar>
+                        <Dollar>16672</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -1531,14 +1531,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>105700</Dollar>
+                              <Dollar>109100</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $201,750 but not over $256,200 $39,207 plus 32% of the excess over $201,750-->
+                  <!-- Over $208,300 but not over $264,550 $40,480 plus 32% of the excess over $208,300-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1546,13 +1546,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>256200</Dollar>
+                          <Dollar>264550</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>39207</Dollar>
+                        <Dollar>40480</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -1560,14 +1560,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>201750</Dollar>
+                              <Dollar>208300</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $256,200 but not over $640,600: $56,631 plus 35% of the excess over $256,200-->
+                  <!-- Over $264,550 but not over $640,600: $58,480 plus 35% of the excess over $264,550-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1575,13 +1575,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661350</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>56631</Dollar>
+                        <Dollar>58480</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -1589,14 +1589,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>256200</Dollar>
+                              <Dollar>264550</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $640,600: $191,171 plus 37% of the excess over $640,600-->
+                  <!-- Over $640,600: $197,360 plus 37% of the excess over $640,600-->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -1604,13 +1604,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661350</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>191171</Dollar>
+                        <Dollar>197360</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -1618,7 +1618,7 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>640600</Dollar>
+                              <Dollar>661350</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -1635,7 +1635,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $12,400 10% of the taxable income-->
+                  <!-- Not over $12,800 10% of the taxable income-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1643,7 +1643,7 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>12400</Dollar>
+                          <Dollar>12800</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -1654,7 +1654,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $12,400 but not over $50,400: $1,240 plus 12% of the excess over $12,400-->
+                  <!-- Over $12,800 but not over $52,025: $1,280 plus 12% of the excess over $12,800-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1662,13 +1662,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>50400</Dollar>
+                          <Dollar>52025</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>1240</Dollar>
+                        <Dollar>1280</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -1676,14 +1676,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>12400</Dollar>
+                              <Dollar>12800</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $50,400 but not over $105,700: $5,800 plus 22% of the excess over $50,400-->
+                  <!-- Over $52,025 but not over $109,125: $5,987 plus 22% of the excess over $52,025-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1691,13 +1691,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>105700</Dollar>
+                          <Dollar>109125</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>5800</Dollar>
+                        <Dollar>5987</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -1705,14 +1705,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>50400</Dollar>
+                              <Dollar>52025</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $105,700 but not over $201,775: $17,966 plus 24% of the excess over $105,700-->
+                  <!-- Over $109,125 but not over $208,325: $18,549 plus 24% of the excess over $109,125-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1720,13 +1720,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>201775</Dollar>
+                          <Dollar>208325</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>17966</Dollar>
+                        <Dollar>18549</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -1734,14 +1734,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>105700</Dollar>
+                              <Dollar>109125</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $201,775 but not over $256,225: $41,024 plus 32% of the excess over $201,775-->
+                  <!-- Over $208,325 but not over $264,550: $42,357 plus 32% of the excess over $208,325-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1749,13 +1749,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>256225</Dollar>
+                          <Dollar>264550</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>41024</Dollar>
+                        <Dollar>42357</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -1763,14 +1763,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>201775</Dollar>
+                              <Dollar>208325</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $256,225 but not over $640,600: $58,448 plus 35% of the excess over $256,225-->
+                  <!-- Over $264,550 but not over $661,375: $60,349 plus 35% of the excess over $264,550-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1778,13 +1778,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661375</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>58448</Dollar>
+                        <Dollar>60349</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -1792,14 +1792,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>256225</Dollar>
+                              <Dollar>264550</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $640,600: $192,979.25 plus 37% of the excess over $640,600-->
+                  <!-- Over $661,375: $199,237.75 plus 37% of the excess over $661,375-->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -1807,13 +1807,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>640600</Dollar>
+                          <Dollar>661375</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>192979.25 </Dollar>
+                        <Dollar>199237.75</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -1821,7 +1821,7 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>640600</Dollar>
+                              <Dollar>661375</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -1838,7 +1838,7 @@
               </When>
               <Then>
                 <Switch>
-                  <!-- Not over $12,400: 10% of the taxable income-->
+                  <!-- Not over $12,800: 10% of the taxable income-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1846,7 +1846,7 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>12400</Dollar>
+                          <Dollar>12800</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
@@ -1857,7 +1857,7 @@
                       </Multiply>
                     </Then>
                   </Case>
-                  <!-- Over $12,400 but not over $50,400: $1,240 plus 12% of the excess over $12,400-->
+                  <!-- Over $12,800 but not over $52,025: $1,280 plus 12% of the excess over $12,800-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1865,13 +1865,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>50400</Dollar>
+                          <Dollar>52025</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>1240</Dollar>
+                        <Dollar>1280</Dollar>
                         <Multiply>
                           <Rational>12/100</Rational>
                           <Subtract>
@@ -1879,14 +1879,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>12400</Dollar>
+                              <Dollar>12800</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $50,400 but not over $105,700: $5,800 plus 22% of the excess over $50,400-->
+                  <!-- Over $52,025 but not over $109,125: $5,987 plus 22% of the excess over $52,025-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1894,13 +1894,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>105700</Dollar>
+                          <Dollar>109125</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>5800 </Dollar>
+                        <Dollar>5987</Dollar>
                         <Multiply>
                           <Rational>22/100</Rational>
                           <Subtract>
@@ -1908,14 +1908,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>50400</Dollar>
+                              <Dollar>52025</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $105,700 but not over $201,775: $17,966 plus 24% of the excess over $105,700-->
+                  <!-- Over $109,125 but not over $208,325: $18,549 plus 24% of the excess over $109,125-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1923,13 +1923,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>201775</Dollar>
+                          <Dollar>208325</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>17966</Dollar>
+                        <Dollar>18549</Dollar>
                         <Multiply>
                           <Rational>24/100</Rational>
                           <Subtract>
@@ -1937,14 +1937,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>105700</Dollar>
+                              <Dollar>109125</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $201,775 but not over $256,225: $41,024 plus 32% of the excess over $201,775-->
+                  <!-- Over $208,325 but not over $264,550: $42,357 plus 32% of the excess over $208,325-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1952,13 +1952,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>256225</Dollar>
+                          <Dollar>264550</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>41024</Dollar>
+                        <Dollar>42357</Dollar>
                         <Multiply>
                           <Rational>32/100</Rational>
                           <Subtract>
@@ -1966,14 +1966,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>201775</Dollar>
+                              <Dollar>208325</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $256,225 but not over $384,350: $58,448 plus 35% of the excess over $256,225-->
+                  <!-- Over $264,550 but not over $396,825: $60,349 plus 35% of the excess over $264,550-->
                   <Case>
                     <When>
                       <LessThanOrEqual>
@@ -1981,13 +1981,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>384350</Dollar>
+                          <Dollar>396825</Dollar>
                         </Right>
                       </LessThanOrEqual>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>58448</Dollar>
+                        <Dollar>60349</Dollar>
                         <Multiply>
                           <Rational>35/100</Rational>
                           <Subtract>
@@ -1995,14 +1995,14 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>256225</Dollar>
+                              <Dollar>264550</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
                       </Add>
                     </Then>
                   </Case>
-                  <!-- Over $384,350 $103,291.75: plus 37% of the excess over $384,350-->
+                  <!-- Over $396,825 $106,645.25: plus 37% of the excess over $396,825-->
                   <Case>
                     <When>
                       <GreaterThan>
@@ -2010,13 +2010,13 @@
                           <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                         </Left>
                         <Right>
-                          <Dollar>384350</Dollar>
+                          <Dollar>396825</Dollar>
                         </Right>
                       </GreaterThan>
                     </When>
                     <Then>
                       <Add>
-                        <Dollar>103291.75</Dollar>
+                        <Dollar>106645.25</Dollar>
                         <Multiply>
                           <Rational>37/100</Rational>
                           <Subtract>
@@ -2024,7 +2024,7 @@
                               <Dependency path="/roundedTaxableIncomeMinusQDAndNetGains"/>
                             </Minuend>
                             <Subtrahends>
-                              <Dollar>384350</Dollar>
+                              <Dollar>396825</Dollar>
                             </Subtrahends>
                           </Subtract>
                         </Multiply>
@@ -2195,7 +2195,7 @@
     <Fact path="/topTaxRateBracketThresholdByFilingStatus">
       <Description> Threshold at which the top tax bracket (37%) applies by filing status. https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
       </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -2207,19 +2207,25 @@
               </Any>
             </When>
             <Then>
-              <Dollar>768700</Dollar>
+              <Dollar>793650</Dollar>
             </Then>
           </Case>
           <Case>
-            <!-- Single or HoH -->
+            <!-- Single -->
             <When>
-              <Any>
-                <Dependency path="/isFilingStatusSingle"/>
-                <Dependency path="/isFilingStatusHOH"/>
-              </Any>
+              <Dependency path="/isFilingStatusSingle"/>
             </When>
             <Then>
-              <Dollar>640600</Dollar>
+              <Dollar>661375</Dollar>
+            </Then>
+          </Case>
+          <Case>
+            <!-- HoH -->
+            <When>
+              <Dependency path="/isFilingStatusHOH"/>
+            </When>
+            <Then>
+              <Dollar>661350</Dollar>
             </Then>
           </Case>
           <Case>
@@ -2228,7 +2234,7 @@
               <Dependency path="/isFilingStatusMFS"/>
             </When>
             <Then>
-              <Dollar>384350</Dollar>
+              <Dollar>396825</Dollar>
             </Then>
           </Case>
         </Switch>
@@ -2284,10 +2290,10 @@
     </Fact>
     <Fact path="/maxIncomeSubjectToSocialSecurityTax">
       <Description> Schedule SE Line 7. Maximum amount of combined wages and self-employment earnings subject to social security tax or
-        the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2026. See https://www.ssa.gov/oact/cola/cbb.html</Description>
-      <TaxYear>2026</TaxYear>
+        the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2027. See https://www.ssa.gov/oact/cola/cbb.html</Description>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>184500</Dollar>
+        <Dollar>192300</Dollar>
       </Derived>
     </Fact>
     <Fact path="/socialSecurityEmployeeTaxRate">

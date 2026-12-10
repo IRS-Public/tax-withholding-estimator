@@ -77,8 +77,8 @@ jobs:
     - name: Install xmllint (libxml2-utils)  # v2.9.14+dfsg-1.3ubuntu3
       run: |
         sudo apt-get update
-        sudo apt-get install -y libxml2-utils=2.9.14+dfsg-1.3ubuntu3
-        sudo apt-mark hold libxml2-utils
+        sudo apt-get install -y libxml2-utils
+        xmllint --version
 
     - name: Generate static site for scanning
       working-directory: ${{ env.TWE_PATH }}

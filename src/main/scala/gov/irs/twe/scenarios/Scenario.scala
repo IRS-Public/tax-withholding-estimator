@@ -219,8 +219,8 @@ private def parseScenario(rows: List[List[String]], scenarioColumn: Int): Scenar
   // Set dummy dates for the past jobs
   // This is sort of a hack; we should just ask for spreadsheets that include "previous jobs" as regular jobs
   List(PREVIOUS_SELF_JOB_ID, PREVIOUS_SPOUSE_JOB_ID).foreach(jobId => {
-    factGraph.set(s"/jobs/#$jobId/writableStartDate", Day("2026-01-01"))
-    factGraph.set(s"/jobs/#$jobId/writableEndDate", Day("2026-01-15"))
+    factGraph.set(s"/jobs/#$jobId/writableStartDate", Day("2027-01-01"))
+    factGraph.set(s"/jobs/#$jobId/writableEndDate", Day("2027-01-15"))
   })
 
   // There's no spreadsheet field for this, we assume it's false
@@ -292,7 +292,7 @@ private def parseScenario(rows: List[List[String]], scenarioColumn: Int): Scenar
   }
 
   // TODO there is one scenario (CA) where the spreadsheet is accidentally set for 2025
-  if (csv("DateRun") == "2/5/2025") { factGraph.set("/overrideDate", Day("2026-02-05")) }
+  if (csv("DateRun") == "2/5/2025") { factGraph.set("/overrideDate", Day("2027-02-05")) }
 
   // Remove jobs that don't have any income
   ALL_JOBS.foreach(jobId => {
@@ -558,7 +558,7 @@ private val DERIVED_FACT_TO_SHEET_ROW = Map(
   "/overtimeCompensationDeduction" -> "No tax on overtime deduction",
   "/medicalAndDentalExpensesTotal" -> "medicalExpenses allowed",
   "/totalNonRefundableCredits" -> "Total non-refundable credits",
-  "/lifetimeLearningCredit" -> "Non-Ref Edn credits",
+  "/educationCreditLimitWorksheetLine7" -> "Non-Ref Edn credits",
   "/americanOpportunityCredit" -> "Refundable Edn credits",
   "/adoptionCreditRefundable" -> "Refundable Adoption credit",
   "/adoptionCreditNonRefundable" -> "Non-Ref Adoption credit",

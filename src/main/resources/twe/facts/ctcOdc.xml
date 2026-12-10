@@ -70,9 +70,9 @@
     <Fact path="/maxCtcAmount">
       <Name>Maximum child tax credit amount</Name>
       <Description>The maximum child tax credit per child</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>2200</Dollar>
+        <Dollar>2300</Dollar>
       </Derived>
     </Fact>
     <Fact path="/totalPotentialCtc">
@@ -456,9 +456,9 @@
       <Description>The maximum additional tax credit per child
             Rev Proc .05 Child Tax Credit &#xA7;24(d)(1)(A)
           </Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
-        <Dollar>1700</Dollar>
+        <Dollar>1800</Dollar>
       </Derived>
     </Fact>
     <Fact path="/remainingPotentialActc">

@@ -30,134 +30,94 @@ class IncomeSpec extends AnyFunSuite with TableDrivenPropertyChecks {
 
   val dataTable = Table(
     ("status", "aawa", "expectedStandardAnnualWithholdingAmount"),
-    // Less than $7,500: no withholding
-    (single, "7499", "0.00"),
-    // Less than $7,500: no withholding
-    (mfs, "7499", "0.00"),
-    // At least $7,500 but less than $19,900: $0 plus 10% of the excess over $7,500
-    (single, "7500", "0.00"),
-    // At least $7,500 but less than $19,900: $0 plus 10% of the excess over $7,500
-    (single, "7510", "1.00"),
-    // At least $7,500 but less than $19,900: $0 plus 10% of the excess over $7,500
-    (mfs, "19899", "1239.90"),
-    // At least $19,900 but less than $57,900: $1,240 plus 12% of the excess over $19,900
-    (single, "19900", "1240.00"),
-    // At least $19,900 but less than $57,900: $1,240 plus 12% of the excess over $19,900
-    (single, "19910", "1241.20"),
-    // At least $19,900 but less than $57,900: $1,240 plus 12% of the excess over $19,900
-    (mfs, "57899", "5799.88"),
-    // At least $57,900 but less than $113,200: $5,800.00 plus 22% of the excess over $57,900
-    (mfs, "57900", "5800.00"),
-    // At least $57,900 but less than $113,200: $5,800.00 plus 22% of the excess over $57,900
-    (mfs, "57905", "5801.10"),
-    // At least $57,900 but less than $113,200: $5,800.00 plus 22% of the excess over $57,900
-    (single, "113199", "17965.78"),
-    // At least $113,200 but less than $209,275: $17,966 plus 24% of the excess over $113,200
-    (mfs, "113200", "17966.00"),
-    // At least $113,200 but less than $209,275: $17,966 plus 24% of the excess over $113,200
-    (mfs, "113210", "17968.40"),
-    // At least $113,200 but less than $209,275: $17,966 plus 24% of the excess over $113,200
-    (single, "209274", "41023.76"),
-    // At least $209,275 but less than $263,725: $41,024.00 plus 32% of the excess over $209,275
-    (single, "209275", "41024.00"),
-    // At least $209,275 but less than $263,725: $41,024.00 plus 32% of the excess over $209,275
-    (single, "209276", "41024.32"),
-    // At least $209,275 but less than $263,725: $41,024.00 plus 32% of the excess over $209,275
-    (mfs, "263724", "58447.68"),
-    // At least $263,725 but less than $648,100: $58,448 plus 35% of the excess over $263,725
-    (single, "263725", "58448.00"),
-    // At least $263,725 but less than $648,100: $58,448 plus 35% of the excess over $263,725
-    (single, "555555", "160588.50"),
-    // At least $263,725 but less than $648,100: $58,448 plus 35% of the excess over $263,725
-    (mfs, "648099", "192978.90"),
-    // $648,100 and above: $192,979.25 plus 37% of the excess over $648,100
-    (single, "648100", "192979.25"),
-    // $648,100 and above: $192,979.25 plus 37% of the excess over $648,100
-    (mfs, "1000000", "323182.25"),
-    // Less than $19,300: no withholding
-    (mfj, "19299", "0.00"),
-    // At least $19,300, but less than $44,100: $0 plus 10% of the excess over $19,300
-    (mfj, "19300", "0.00"),
-    // At least $19,300, but less than $44,100: $0 plus 10% of the excess over $19,300
-    (qss, "25000", "570.00"),
-    // At least $19,300, but less than $44,100: $0 plus 10% of the excess over $19,300
-    (mfj, "44099", "2479.90"),
-    // At least $44,100 but less than $120,100: $2,480 plus 12% of the excess over $44,100
-    (qss, "44100", "2480.00"),
-    // At least $44,100 but less than $120,100: $2,480 plus 12% of the excess over $44,100
-    (mfj, "73000", "5948.00"),
-    // At least $44,100 but less than $120,100: $2,480 plus 12% of the excess over $44,100
-    (mfj, "120099", "11599.88"),
-    // At least $120,100 but less than $230,700: $11,600 plus 22% of the excess over $120,100
-    (mfj, "120100", "11600.00"),
-    // At least $120,100 but less than $230,700: $11,600 plus 22% of the excess over $120,100
-    (mfj, "183210", "25484.20"),
-    // At least $120,100 but less than $230,700: $11,600 plus 22% of the excess over $120,100
-    (qss, "230699", "35931.78"),
-    // At least $230,700 but less than $422,850: $35,932 plus 24% of the excess over $230,700
-    (mfj, "230700", "35932.00"),
-    // At least $230,700 but less than $422,850: $35,932 plus 24% of the excess over $230,700
-    (qss, "333333", "60563.92"),
-    // At least $230,700 but less than $422,850: $35,932 plus 24% of the excess over $230,700
-    (mfj, "422849", "82047.76"),
-    // At least $422,850 but less than $531,750: $82,048 plus 32% of the excess over $422,850
-    (qss, "422850", "82048.00"),
-    // At least $422,850 but less than $531,750: $82,048 plus 32% of the excess over $422,850
-    (mfj, "498765", "106340.80"),
-    // At least $422,850 but less than $531,750: $82,048 plus 32% of the excess over $422,850
-    (mfj, "531749", "116895.68"),
-    // At least $531,750 but less than $788,000: $116,896 plus 35% of the excess over $531,750
-    (mfj, "531750", "116896.00"),
-    // At least $531,750 but less than $788,000: $116,896 plus 35% of the excess over $531,750
-    (mfj, "677777", "168005.45"),
-    // At least $531,750 but less than $788,000: $116,896 plus 35% of the excess over $531,750
-    (qss, "787999", "206583.15"),
-    // $788,000 and above: $206,583.50 plus 37% of the excess over $788,000
-    (mfj, "788000", "206583.50"),
-    // $788,000 and above: $206,583.50 plus 37% of the excess over $788,000
-    (qss, "900000", "248023.50"),
-    // Less than $15,550: no withholding
-    (hoh, "15549", "0.00"),
-    // At least $15,550 but less than $33,250: $0 plus 10% of the excess over $15,550
-    (hoh, "15550", "0.00"),
-    // At least $15,550 but less than $33,250: $0 plus 10% of the excess over $15,550
-    (hoh, "15560", "1.00"),
-    // At least $15,550 but less than $33,250: $0 plus 10% of the excess over $15,550
-    (hoh, "33249", "1769.90"),
-    // At least $33,250 but less than $83,000: $1,770 plus 12% of the excess over $33,250
-    (hoh, "33250", "1770.00"),
-    // At least $33,250 but less than $83,000: $1,770 plus 12% of the excess over $33,250
-    (hoh, "55000", "4380.00"),
-    // At least $33,250 but less than $83,000: $1,770 plus 12% of the excess over $33,250
-    (hoh, "82999", "7739.88"),
-    // At least $83,000 but less than $121,250: $7,740 plus 22% of the excess over $83,000
-    (hoh, "83000", "7740.00"),
-    // At least $83,000 but less than $121,250: $7,740 plus 22% of the excess over $83,000
-    (hoh, "100000", "11480.00"),
-    // At least $83,000 but less than $121,250: $7,740 plus 22% of the excess over $83,000
-    (hoh, "121249", "16154.78"),
-    // At least $121,250 but less than $217,300: $16,155 plus 24% of the excess over $121,250
-    (hoh, "121250", "16155.00"),
-    // At least $121,250 but less than $217,300: $16,155 plus 24% of the excess over $121,250
-    (hoh, "153210", "23825.40"),
-    // At least $121,250 but less than $217,300: $16,155 plus 24% of the excess over $121,250
-    (hoh, "217299", "39206.76"),
-    // At least $217,300 but less than $271,750: $39,207 plus 32% of the excess over $217,300
-    (hoh, "217300", "39207.00"),
-    // At least $217,300 but less than $271,750: $39,207 plus 32% of the excess over $217,300
-    (hoh, "225225", "41743.00"),
-    // At least $217,300 but less than $271,750: $39,207 plus 32% of the excess over $217,300
-    (hoh, "271749", "56630.68"),
-    // At least $271,750 but less than $656,150: $56,631 plus 35% of the excess over $271,750
-    (hoh, "271750", "56631.00"),
-    // At least $271,750 but less than $656,150: $56,631 plus 35% of the excess over $271,750
-    (hoh, "555555", "155962.75"),
-    // At least $271,750 but less than $656,150: $56,631 plus 35% of the excess over $271,750
-    (hoh, "656149", "191170.65"),
-    // $656,150 and above: $191,171.00 plus 37% of the excess over $656,150
-    (hoh, "656150", "191171.00"),
-    // $656,150 and above: $191,171.00 plus 37% of the excess over $656,150
-    (hoh, "1000000", "318395.50"),
+    // Less than $8,000: no withholding
+    (single, "7999", "0.00"),
+    (mfs, "7999", "0.00"),
+    // At least $8,000 but less than $20,800: $0 plus 10% of the excess over $8,000
+    (single, "8000", "0.00"),
+    (single, "8010", "1.00"),
+    (mfs, "20799", "1279.90"),
+    // At least $20,800 but less than $60,025: $1,280 plus 12% of the excess over $20,800
+    (single, "20800", "1280.00"),
+    (single, "20810", "1281.20"),
+    (mfs, "60024", "5986.88"),
+    // At least $60,025 but less than $117,125: $5,987 plus 22% of the excess over $60,025
+    (mfs, "60025", "5987.00"),
+    (mfs, "60030", "5988.10"),
+    (single, "117124", "18548.78"),
+    // At least $117,125 but less than $216,325: $18,549 plus 24% of the excess over $117,125
+    (mfs, "117125", "18549.00"),
+    (mfs, "117135", "18551.40"),
+    (single, "216324", "42356.76"),
+    // At least $216,325 but less than $272,550: $42,357 plus 32% of the excess over $216,325
+    (single, "216325", "42357.00"),
+    (single, "216326", "42357.32"),
+    (mfs, "272549", "60348.68"),
+    // At least $272,550 but less than $669,375: $60,349 plus 35% of the excess over $272,550
+    (single, "272550", "60349.00"),
+    (single, "555555", "159400.75"),
+    (mfs, "669374", "199237.40"),
+    // $669,375 and above: $199,237.75 plus 37% of the excess over $669,375
+    (single, "669375", "199237.75"),
+    (mfs, "1000000", "321569.00"),
+    // Less than $20,300: no withholding
+    (mfj, "20299", "0.00"),
+    // At least $20,300 but less than $45,900: $0 plus 10% of the excess over $20,300
+    (mfj, "20300", "0.00"),
+    (qss, "25000", "470.00"),
+    (mfj, "45899", "2559.90"),
+    // At least $45,900 but less than $124,350: $2,560 plus 12% of the excess over $45,900
+    (qss, "45900", "2560.00"),
+    (mfj, "73000", "5812.00"),
+    (mfj, "124349", "11973.88"),
+    // At least $124,350 but less than $238,550: $11,974 plus 22% of the excess over $124,350
+    (mfj, "124350", "11974.00"),
+    (mfj, "183210", "24923.20"),
+    (qss, "238549", "37097.78"),
+    // At least $238,550 but less than $436,950: $37,098 plus 24% of the excess over $238,550
+    (mfj, "238550", "37098.00"),
+    (qss, "333333", "59845.92"),
+    (mfj, "436949", "84713.76"),
+    // At least $436,950 but less than $549,400: $84,714 plus 32% of the excess over $436,950
+    (qss, "436950", "84714.00"),
+    (mfj, "498765", "104494.80"),
+    (mfj, "549399", "120697.68"),
+    // At least $549,400 but less than $813,950: $120,698 plus 35% of the excess over $549,400
+    (mfj, "549400", "120698.00"),
+    (mfj, "677777", "165629.95"),
+    (qss, "813949", "213290.15"),
+    // $813,950 and above: $213,290.50 plus 37% of the excess over $813,950
+    (mfj, "813950", "213290.50"),
+    (qss, "900000", "245129.00"),
+    // Less than $16,325: no withholding
+    (hoh, "16324", "0.00"),
+    // At least $16,325 but less than $34,575: $0 plus 10% of the excess over $16,325
+    (hoh, "16325", "0.00"),
+    (hoh, "16335", "1.00"),
+    (hoh, "34574", "1824.90"),
+    // At least $34,575 but less than $85,975: $1,825 plus 12% of the excess over $34,575
+    (hoh, "34575", "1825.00"),
+    (hoh, "55000", "4276.00"),
+    (hoh, "85974", "7992.88"),
+    // At least $85,975 but less than $125,425: $7,993 plus 22% of the excess over $85,975
+    (hoh, "85975", "7993.00"),
+    (hoh, "100000", "11078.50"),
+    (hoh, "125424", "16671.78"),
+    // At least $125,425 but less than $224,625: $16,672 plus 24% of the excess over $125,425
+    (hoh, "125425", "16672.00"),
+    (hoh, "153210", "23340.40"),
+    (hoh, "224624", "40479.76"),
+    // At least $224,625 but less than $280,875: $40,480 plus 32% of the excess over $224,625
+    (hoh, "224625", "40480.00"),
+    (hoh, "225225", "40672.00"),
+    (hoh, "280874", "58479.68"),
+    // At least $280,875 but less than $677,675: $58,480 plus 35% of the excess over $280,875
+    (hoh, "280875", "58480.00"),
+    (hoh, "555555", "154618.00"),
+    (hoh, "677674", "197359.65"),
+    // $677,675 and above: $197,360 plus 37% of the excess over $677,675
+    (hoh, "677675", "197360.00"),
+    (hoh, "1000000", "316620.25"),
   )
 
   test("test standardAnnualWithholdingAmount") {
@@ -191,9 +151,9 @@ class IncomeSpec extends AnyFunSuite with TableDrivenPropertyChecks {
       filingStatus -> single,
       jobs -> jobsCollection,
       allYear -> true,
-      recentPayPeriodEnd -> Day("2026-02-04"),
-      recentPayDate -> Day("2026-02-04"),
-      Path("/today") -> Day("2026-02-04"),
+      recentPayPeriodEnd -> Day("2027-02-04"),
+      recentPayDate -> Day("2027-02-04"),
+      Path("/today") -> Day("2027-02-04"),
       payFreq -> weekly,
       amountLastPaycheck -> Dollar(2000),
       mostRecentPayPeriodBonusAmount -> Dollar(1000),

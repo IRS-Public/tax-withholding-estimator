@@ -58,11 +58,22 @@ Basic development commands are declared via Makefile.
 The following commands are particularly useful for most development flows:
 * `make` - Build TWE and start a static file server; automatically rebuild on changes
 * `make twe` - Build and output TWE to the `/out` directory
+* `make test` - Run the test suite, including UAT scenario tests
 * `make clean` - Clean all the build artifacts
 * `make format` - Format the Scala and XML code
 * `make ci` - Run CI checks locally
 
 To see a list of _all_ available commands, run `make help`.
+
+### UAT scenario spreadsheet
+
+The CSV at [`src/test/resources/csv/TWE_testscenarios.csv`](./src/test/resources/csv/TWE_testscenarios.csv) is the UAT spreadsheet for TWE: a snapshot of IRS user-acceptance test cases.
+
+Each **column** is one taxpayer scenario (filing status, jobs, tips, overtime, credits, and so on). Each **row** is an input or expected result (AGI, taxable income, W-4 lines 3/4a/4b/4c). The filename’s “split-withholdings” refers to the later scenarios that check how extra withholding is split across multiple jobs.
+
+[`UatScenariosSpec.scala`](./src/test/scala/gov/irs/twe/factDictionary/scenarios/UatScenariosSpec.scala) loads it. For a test named `"Single filer, new job"`, the harness finds that column, maps the rows into a Fact Graph via [`Scenario.scala`](./src/main/scala/gov/irs/twe/scenarios/Scenario.scala), and checks calculated facts against both the spreadsheet and a hard-coded expected dollar amount. Where the graph and spreadsheet disagree, tests use `assertOffset` to record the known gap rather than treat one side as automatically correct.
+
+The CSV is meant to be saved from the original XLSX **without editing**. New scenarios are added by uploading a new export, as long as the scenario names in the second row stay the same. If you add a scenario, you may also need to update the row-to-fact mappings in `Scenario.scala`. For debugging a failing scenario in IntelliJ, see [Debugging UAT Scenarios](./docs/onboarding/ide/intellij/scenario-debugging/README.md).
 
 
 ## Authorities

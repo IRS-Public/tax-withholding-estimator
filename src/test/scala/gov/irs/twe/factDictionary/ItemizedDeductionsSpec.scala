@@ -31,7 +31,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // slightly above threshold, but not enough to trigger reduction
     (single, "626351", "5000", "5000"),
     // slightly above threshold with minimal reduction
-    (single, "657000", "5000", "4730"),
+    (single, "657000", "5000", "5000"),
     // well above threshold with no itemized
     (single, "1000000", "0", "0"),
     // well above threshold with itemized less than excess - 2/37 * itemized total (5000)
@@ -39,7 +39,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // well above threshold with itemized less than excess - 2/37 * itemized total (1000)
     (single, "1000000", "10000", "9459"),
     // slightly above threshold with itemized greater than excess - 2/37 * excess total (100)
-    (single, "657000", "1000", "946"),
+    (single, "657000", "1000", "1000"),
 
     /////////// MFS/////////////////////////////////////////////////////////
     // low income, no itemized deductions
@@ -55,7 +55,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // slightly above threshold, but not enough to trigger reduction
     (hoh, "626351", "5000", "5000"),
     // slightly above threshold with minimal reduction
-    (hoh, "657000", "5000", "4730"),
+    (hoh, "657000", "5000", "5000"),
     // well above threshold with no itemized
     (hoh, "1000000", "0", "0"),
     // well above threshold with itemized less than excess - 2/37 * itemized total (5000)
@@ -63,7 +63,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // well above threshold with itemized less than excess - 2/37 * itemized total (1000)
     (hoh, "1000000", "10000", "9459"),
     // slightly above threshold with itemized greater than excess - 2/37 * excess total (100)
-    (hoh, "657000", "1000", "946"),
+    (hoh, "657000", "1000", "1000"),
 
     /////////// MFS/////////////////////////////////////////////////////////
     // low income, no itemized deductions
@@ -103,7 +103,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // slightly above threshold, but not enough to trigger reduction
     (qss, "751601", "5000", "5000"),
     // slightly above threshold with minimal reduction
-    (qss, "771614", "5000", "4842"),
+    (qss, "771614", "5000", "5000"),
     // well above threshold with no itemized
     (qss, "1000000", "0", "0"),
     // well above threshold with itemized less than excess - 2/37 * itemized total (5000)
@@ -111,7 +111,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // well above threshold with itemized less than excess - 2/37 * itemized total (1000)
     (qss, "1000000", "10000", "9459"),
     // slightly above threshold with itemized greater than excess - 2/37 * excess total (100)
-    (qss, "771614", "1000", "946"),
+    (qss, "771614", "1000", "1000"),
 
     /////////// MFJ/////////////////////////////////////////////////////////
     // low income, no itemized deductions
@@ -127,7 +127,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // slightly above threshold, but not enough to trigger reduction
     (mfj, "751601", "5000", "5000"),
     // slightly above threshold with minimal reduction
-    (mfj, "771614", "5000", "4842"),
+    (mfj, "771614", "5000", "5000"),
     // well above threshold with no itemized
     (mfj, "1000000", "0", "0"),
     // well above threshold with itemized less than excess - 2/37 * itemized total (5000)
@@ -135,7 +135,7 @@ class ItemizedDeductionsSpec extends AnyFunSuite with TableDrivenPropertyChecks 
     // well above threshold with itemized less than excess - 2/37 * itemized total (1000)
     (mfj, "1000000", "10000", "9459"),
     // slightly above threshold with itemized greater than excess - 2/37 * excess total (100)
-    (mfj, "771614", "1000", "946"),
+    (mfj, "771614", "1000", "1000"),
   )
 
   test("test OB3: 70111 itemized deduction limitations calculation reduction correctly") {

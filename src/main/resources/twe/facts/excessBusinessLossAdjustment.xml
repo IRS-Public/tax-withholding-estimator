@@ -4,7 +4,7 @@
   <Facts>
     <Fact path="/excessBusinessLossThreshold">
       <Description>Form 461 line 15</Description>
-      <TaxYear>2026</TaxYear>
+      <TaxYear>2027</TaxYear>
       <Derived>
         <Switch>
           <Case>
@@ -14,7 +14,7 @@
               </Not>
             </When>
             <Then>
-              <Dollar>512000</Dollar>
+              <Dollar>528000</Dollar>
             </Then>
           </Case>
           <Case>
@@ -22,7 +22,7 @@
               <True/>
             </When>
             <Then>
-              <Dollar>256000</Dollar>
+              <Dollar>264000</Dollar>
             </Then>
           </Case>
         </Switch>

@@ -16,21 +16,21 @@ class StandardDeductionSpec extends AnyFunSpec {
     // Hopefully you will only need to update these values for a change in tax year.
     // <TaxYear>2025</TaxYear> TY25 TY2025
     object standardDeduction:
-      val single = 16100
-      val mfs = 16100
-      val qss = 32200
-      val hoh = 24150
-      val mfj = 32200
+      val single = 16600
+      val mfs = 16600
+      val qss = 33200
+      val hoh = 24925
+      val mfj = 33200
     object additionalStandardDeduction:
-      val single = 2050
-      val mfs = 1650
-      val qss = 1650
-      val hoh = 2050
-      val mfj = 1650
+      val single = 2100
+      val mfs = 1700
+      val qss = 1700
+      val hoh = 2100
+      val mfj = 1700
     object dependentStandardDeduction:
       // cannot exceed the greater of ...
       val baseLimit = 1350 // ... and ...
-      val addToIncome = 450 // ... plus the dependent's earned income.
+      val addToIncome = 500 // ... plus the dependent's earned income.
     // End tax year sensitive data.
 
     val factDictionary = setupFactDictionary()
