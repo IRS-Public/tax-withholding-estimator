@@ -1424,6 +1424,10 @@
       operator="isFalse">your</span><span condition="/isFilingStatusMFJ" operator="isTrue">you
       and your spouse</span> expect to make in <fg-show path="/taxYear"/>
   h3-940849: Health Savings Account (HSA) deduction
+  p-72c9b2: Enter only HSA contributions you are eligible to deduct. Your limit depends
+    on your coverage, age, eligible months and contributions made by your employer
+    or through payroll. This estimator does not determine your personal HSA contribution
+    limit. Use Publication 969 and Form 8889 to determine your deductible amount.
   p-fc912f: If <span condition="/isFilingStatusMFJ" operator="isFalse">you</span><span
     condition="/isFilingStatusMFJ" operator="isTrue">you or your spouse</span> contribute
     to an HSA outside of your payroll contributions in <fg-show path="/taxYear"/>,

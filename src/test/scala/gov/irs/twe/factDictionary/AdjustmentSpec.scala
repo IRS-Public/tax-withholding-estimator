@@ -14,32 +14,37 @@ class AdjustmentSpec extends AnyFunSuite with TableDrivenPropertyChecks {
   val qss = Enum("qualifiedSurvivingSpouse", "/filingStatusOptions")
   val hoh = Enum("headOfHousehold", "/filingStatusOptions")
 
-  test("test HSA deduction: applies correct limit") {
+  test("HSA deduction applies a broad contribution ceiling, not the HDHP expense ceiling") {
+    // Rev. Proc. 2025-19: family limit $8,750 plus up to $1,000 per filer
+    // aged 55 or older (Publication 969). Coverage/age/employer validation
+    // is outside this broad guardrail; the input must already be deductible.
     val dataTable = Table(
-      ("status", "expected", "actual"),
-      (single, "1000", "1000"),
-      (single, "5000", "5000"),
-      (single, "8000", "8000"),
-      (single, "17000", "17000"),
-      (single, "17700", "17000"),
-      (single, "20000", "17000"),
-      (mfj, "5000", "5000"),
-      (mfj, "8000", "8000"),
-      (mfj, "17000", "17000"),
-      (mfj, "17700", "17000"),
-      (mfj, "20000", "17000"),
+      ("status", "input", "expected"),
+      (single, "0", "0"),
+      (single, "4400", "4400"),
+      (single, "5400", "5400"),
+      (single, "8750", "8750"),
+      (single, "9750", "9750"),
+      (single, "9751", "9750"),
+      (single, "17000", "9750"),
+      (mfs, "17000", "9750"),
+      (hoh, "17000", "9750"),
+      (qss, "17000", "9750"),
+      (mfj, "8750", "8750"),
+      (mfj, "9750", "9750"),
+      (mfj, "10750", "10750"),
+      (mfj, "10751", "10750"),
+      (mfj, "17000", "10750"),
     )
 
-    forAll(dataTable) { (status, expected, actual) =>
+    forAll(dataTable) { (status, input, expected) =>
       val graph = makeGraphWith(
         factDictionary,
         Path("/filingStatus") -> status,
-        Path("/hsaContributionAmount") -> Dollar(expected),
+        Path("/hsaContributionAmount") -> Dollar(input),
       )
 
-      val actualAmt = graph.get("/hsaDeduction")
-
-      assert(actualAmt.value.contains(Dollar(actual)))
+      assert(graph.get("/hsaDeduction").value.contains(Dollar(expected)))
     }
   }
   test("test IRA deduction: applies correct limit") {

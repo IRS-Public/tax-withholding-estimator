@@ -1049,6 +1049,7 @@
   /selfEmploymentRetirementPlanContributions:
     question: Contribuciones a un plan de jubilación de ingresos por trabajo por cuenta propia que <span condition="/isFilingStatusMFJ" operator="isFalse">esperas</span><span condition="/isFilingStatusMFJ" operator="isTrue">esperan</span> hacer en el <fg-show path="/taxYear"/>
   h3-940849: Deducción por una Cuenta de ahorros para la salud (HSA)
+  p-72c9b2: Ingresa solo las contribuciones a una HSA que puedes deducir. Tu límite depende de tu cobertura, edad, meses de elegibilidad y contribuciones hechas por tu empleador o a través de la nómina. Este estimador no determina tu límite personal de contribuciones a una HSA. Usa la Publicación 969 y el Formulario 8889 para determinar el monto deducible.
   p-fc912f: Si <span condition="/isFilingStatusMFJ" operator="isFalse">contribuyes</span><span condition="/isFilingStatusMFJ" operator="isTrue">contribuyen</span> a una cuenta HSA fuera de las contribuciones de <span condition="/isFilingStatusMFJ" operator="isFalse">tu nómina</span><span condition="/isFilingStatusMFJ" operator="isTrue">sus nóminas</span> en el <fg-show path="/taxYear"/>, <span condition="/isFilingStatusMFJ" operator="isFalse">puedes</span><span condition="/isFilingStatusMFJ" operator="isTrue">pueden</span> reclamar una deducción.
   p-739bad: <strong>No incluyas</strong> cantidades que ya incluiste en uno de tus trabajos.
   p-7df6ea: <a target="_blank" rel="noreferrer" href="https://www.irs.gov/forms-pubs/about-publication-969"
