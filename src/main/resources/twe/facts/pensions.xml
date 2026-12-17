@@ -190,7 +190,7 @@
           <Dependency path="../healthInsuranceContributionsToDate"/>
           <Multiply>
             <Dependency path="../healthInsuranceContributionsPerPayPeriod"/>
-            <Dependency path="../remainingPayPeriodsInteger"/>
+            <Dependency path="../remainingPayPeriodsRational"/>
           </Multiply>
         </Add>
       </Derived>
@@ -217,7 +217,7 @@
           <Dependency path="../otherPreTaxContributionsToDate"/>
           <Multiply>
             <Dependency path="../otherPreTaxContributionsPerPayPeriod"/>
-            <Dependency path="../remainingPayPeriodsInteger"/>
+            <Dependency path="../remainingPayPeriodsRational"/>
           </Multiply>
         </Add>
       </Derived>
@@ -244,7 +244,7 @@
           <Dependency path="../hsaOrFsaContributionsToDate"/>
           <Multiply>
             <Dependency path="../hsaOrFsaContributionsPerPayPeriod"/>
-            <Dependency path="../remainingPayPeriodsInteger"/>
+            <Dependency path="../remainingPayPeriodsRational"/>
           </Multiply>
         </Add>
       </Derived>

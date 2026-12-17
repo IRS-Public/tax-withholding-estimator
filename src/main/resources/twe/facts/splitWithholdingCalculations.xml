@@ -225,6 +225,14 @@
                           <Dependency path="/net4aOr4bNetAmount"/>
                         </Then>
                       </Case>
+                      <Case>
+                        <When>
+                          <True/>
+                        </When>
+                        <Then>
+                          <Dollar>0</Dollar>
+                        </Then>
+                      </Case>
                     </Switch>
                   </Then>
                 </Case>
@@ -319,14 +327,24 @@
         <Switch>
           <Case>
             <When>
-              <GreaterThan>
-                <Left>
-                  <Dependency path="/taxGap"/>
-                </Left>
-                <Right>
-                  <Dollar>0</Dollar>
-                </Right>
-              </GreaterThan>
+              <All>
+                <GreaterThan>
+                  <Left>
+                    <Dependency path="/taxGap"/>
+                  </Left>
+                  <Right>
+                    <Dollar>0</Dollar>
+                  </Right>
+                </GreaterThan>
+                <GreaterThan>
+                  <Left>
+                    <Dependency path="../payPeriodsWithW4Changes"/>
+                  </Left>
+                  <Right>
+                    <Rational>0/1</Rational>
+                  </Right>
+                </GreaterThan>
+              </All>
             </When>
             <Then>
               <Round>
@@ -471,6 +489,14 @@
                           <Dependency path="/net4aOr4bNetAmount"/>
                         </Then>
                       </Case>
+                      <Case>
+                        <When>
+                          <True/>
+                        </When>
+                        <Then>
+                          <Dollar>0</Dollar>
+                        </Then>
+                      </Case>
                     </Switch>
                   </Then>
                 </Case>
@@ -560,14 +586,24 @@
         <Switch>
           <Case>
             <When>
-              <GreaterThan>
-                <Left>
-                  <Dependency path="/taxGap"/>
-                </Left>
-                <Right>
-                  <Dollar>0</Dollar>
-                </Right>
-              </GreaterThan>
+              <All>
+                <GreaterThan>
+                  <Left>
+                    <Dependency path="/taxGap"/>
+                  </Left>
+                  <Right>
+                    <Dollar>0</Dollar>
+                  </Right>
+                </GreaterThan>
+                <GreaterThan>
+                  <Left>
+                    <Dependency path="../payPeriodsWithW4pChanges"/>
+                  </Left>
+                  <Right>
+                    <Rational>0/1</Rational>
+                  </Right>
+                </GreaterThan>
+              </All>
             </When>
             <Then>
               <Round>

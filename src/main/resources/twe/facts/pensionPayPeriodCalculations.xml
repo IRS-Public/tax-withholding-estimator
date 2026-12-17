@@ -1297,10 +1297,27 @@
         /pensions/*/remainingPayPeriodsInteger = 2
       </Description>
       <Derived>
-        <Add>
-          <Dependency path="../fullPayPeriods"/>
-          <Dependency path="../partialPayPeriods"/>
-        </Add>
+        <Switch>
+          <Case>
+            <When>
+              <Dependency path="../isPastJob"/>
+            </When>
+            <Then>
+              <Rational>0/1</Rational>
+            </Then>
+          </Case>
+          <Case>
+            <When>
+              <True/>
+            </When>
+            <Then>
+              <Add>
+                <Dependency path="../fullPayPeriods"/>
+                <Dependency path="../partialPayPeriods"/>
+              </Add>
+            </Then>
+          </Case>
+        </Switch>
       </Derived>
     </Fact>
   </Facts>

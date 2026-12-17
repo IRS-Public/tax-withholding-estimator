@@ -1540,6 +1540,55 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals(s"/jobs/#$JOB_3_ID/w4Line4bWithSplitWithholdingStrategy", 1700)
     scenario.assertEquals(s"/jobs/#$JOB_3_ID/w4Line4cWithSplitWithholdingStrategy", 0)
   }
+
+  // New 2027 UAT columns
+  test("MFJ, SS, salary, gross income check") { td =>
+    val scenario = td.scenario
+    scenario.assertOffset("/grossIncomeTotal", 240407.14, -0.14)
+    scenario.assertEquals("/incomeTotal", 225436)
+    scenario.assertEquals("/agi", 225436)
+    scenario.assertEquals("/taxableIncome", 183688)
+    scenario.assertEquals("/seniorDeduction", 2948)
+    scenario.assertEquals("/stateAndLocalTaxDeduction", 10000)
+    scenario.assertEquals("/totalDeductionsNetQBI", 41748)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 29494)
+    // Sheet is total tax (income + other taxes) minus refundable credits, not net of SS withheld.
+    scenario.assertEquals("/totalTax", 29494)
+    // Sheet do-nothing is jobs + SS + estimated. Leftover $200.14 is Job 2 last-period WH.
+    scenario.assertOffset("/totalWithholdingIfNothingChanged", 22742.86, 200.14)
+    scenario.assertEquals("/additionalMedicareTax", 0)
+    scenario.assertEquals("/selfEmploymentTax", 0)
+    scenario.assertEquals("/netInvestmentIncomeTax", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 33152)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 292, -8)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 232, -6)
+  }
+
+  test("Single, end of year") { td =>
+    val scenario = td.scenario
+    scenario.assertEquals("/grossIncomeTotal", 58000)
+    scenario.assertEquals("/incomeTotal", 55400)
+    scenario.assertEquals("/agi", 55400)
+    scenario.assertEquals("/taxableIncome", 38800)
+    scenario.assertEquals("/standardOrItemizedDeduction", 16600)
+    scenario.assertEquals("/tentativeTaxFromTaxableIncome", 4403)
+    scenario.assertEquals("/totalTaxNetRefundableCredits", 4403)
+    scenario.assertEquals("/totalEndOfYearProjectedWithholding", 3900)
+    scenario.assertEquals("/totalCtcAndOdc", 0)
+    scenario.assertEquals("/totalRefundableCredits", 0)
+    scenario.assertEquals("/additionalMedicareTax", 0)
+    scenario.assertEquals("/selfEmploymentTax", 0)
+    scenario.assertEquals("/netInvestmentIncomeTax", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
+    scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 0)
+  }
 }
 
 /*

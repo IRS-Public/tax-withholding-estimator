@@ -248,6 +248,19 @@ private def parseScenario(rows: List[List[String]], scenarioColumn: Int): Scenar
   val wantsItemizedDeduction = csv("Itemize even if smaller (1=yes)") == "1"
   factGraph.set(s"/wantsStandardDeduction", !wantsItemizedDeduction)
 
+  // Non-itemizer charity in the product is cash-only. If this writable stays at its
+  // $0 placeholder, the fact falls back to cash + gifts (Schedule A rows) and overstates
+  // the deduction for standard-deduction scenarios.
+  if (!wantsItemizedDeduction) {
+    val cashCharityRaw = csv("Cash gift to charity").replace("$", "").replace(",", "").strip()
+    if (cashCharityRaw.nonEmpty && cashCharityRaw != "-") {
+      val cashCharity = Dollar(cashCharityRaw)
+      if (cashCharity != Dollar(0)) {
+        factGraph.set("/nonItemizerCharitableContributionDeductionAmount", cashCharity)
+      }
+    }
+  }
+
   // Calculate CTC and ODC eligible dependents
   val childKeys = (1 to 4).map(i => s"Child${i}Age")
   val ages = childKeys.flatMap(key => csv.get(key).map(_.toInt))
@@ -447,6 +460,10 @@ private val SHEET_ROW_TO_WRITABLE_FACT = Map(
   "paymentYTD2" -> s"/jobs/#$JOB_2_ID/yearToDateIncome",
   "taxWhPerPPd2" -> s"/jobs/#$JOB_2_ID/amountWithheldLastPaycheck",
   "taxWhYTD2" -> s"/jobs/#$JOB_2_ID/yearToDateWithholding",
+  "401kYTD2" -> s"/jobs/#$JOB_2_ID/retirementPlanContributionsToDate",
+  "401kPerPPd2" -> s"/jobs/#$JOB_2_ID/retirementPlanContributionsPerPayPeriod",
+  "HSAYTD2" -> s"/jobs/#$JOB_2_ID/hsaOrFsaContributionsToDate",
+  "HSAPerPPd2" -> s"/jobs/#$JOB_2_ID/hsaOrFsaContributionsPerPayPeriod",
   "Annual Tip Income from Job 2" -> s"/jobs/#$JOB_2_ID/qualifiedTipIncome",
   "Annual Overtime Income from Job 2" -> s"/jobs/#$JOB_2_ID/overtimeCompensationTotal",
   "Overtime factor Job 2" -> s"/jobs/#$JOB_2_ID/overtimeCompensationRate",
@@ -535,9 +552,13 @@ private val DERIVED_FACT_TO_SHEET_ROW = Map(
   "/tentativeTaxFromTaxableIncome" -> "Income tax before credits",
   // TODO: Needs to be updated, likely totaldeductions - QBI
   "/standardOrItemizedDeduction" -> "Total standard or itemized deductions",
+  // Combined sheet total is std/itemized + OB3, excluding QBI. Used only by MFJ SS check.
+  "/totalDeductionsNetQBI" -> "Total standard or itemized deductions",
   "/taxableIncome" -> "Taxable income",
   "/tentativeTaxNetNonRefundableCredits" -> "Income tax before refundable credits",
   "/totalTaxNetRefundableCredits" -> "Total tax after refundable credits",
+  // Sheet is total tax minus refundable credits; does not subtract SS withheld.
+  "/totalTax" -> "Total tax after refundable credits",
   "/earnedIncomeCredit" -> "EITC",
   "/qualifiedPersonalVehicleLoanInterestDeduction" -> "No tax on car loan interest deduction",
   "/seniorDeduction" -> "Additional Elder Deduction (70103)",
@@ -549,11 +570,13 @@ private val DERIVED_FACT_TO_SHEET_ROW = Map(
   "/netInvestmentIncomeTax" -> "NetInvestmentIncomeTax",
   // TODO: Not always the right mapping
   "/totalEndOfYearProjectedWithholding" -> "do-nothingTaxWithholding",
+  "/totalWithholdingIfNothingChanged" -> "do-nothingTaxWithholding",
   "/totalCtcAndOdc" -> "CTC + Credit for Other Dep",
   "/additionalCtc" -> "Addl CTC",
   "/totalRefundableCredits" -> "Total refundable credits",
   "/qualifiedBusinessIncomeDeduction" -> "QBI deduction",
   "/incomeTotal" -> "Net pre-tax income",
+  "/grossIncomeTotal" -> "Gross income",
   "/qualifiedTipDeduction" -> "No tax on tips deduction",
   "/overtimeCompensationDeduction" -> "No tax on overtime deduction",
   "/medicalAndDentalExpensesTotal" -> "medicalExpenses allowed",

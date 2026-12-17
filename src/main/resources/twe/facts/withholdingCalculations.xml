@@ -517,6 +517,19 @@
         </Add>
       </Derived>
     </Fact>
+    <Fact path="/totalWithholdingIfNothingChanged">
+      <Description>
+        Do-nothing total is jobs/pensions/other withholding + SS withheld + estimated payments.
+        This fact was created for UAT only.
+      </Description>
+      <Derived>
+        <Add>
+          <Dependency path="/totalEndOfYearProjectedWithholding"/>
+          <Dependency path="/totalTaxesPaidOnSocialSecurityIncome"/>
+          <Dependency path="/totalEstimatedTaxesPaid"/>
+        </Add>
+      </Derived>
+    </Fact>
     <Fact path="/withholdingGap">
       <Description>
         The rest-of-year withholding gap: taxes owed if nothing is changed.
