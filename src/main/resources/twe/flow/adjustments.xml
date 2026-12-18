@@ -80,6 +80,7 @@
       </fg-set>
 
       <h3>Health Savings Account (HSA) deduction</h3>
+      <p>Enter only HSA contributions you are eligible to deduct. Your limit depends on your coverage, age, eligible months and contributions made by your employer or through payroll. This estimator does not determine your personal HSA contribution limit. Use Publication 969 and Form 8889 to determine your deductible amount.</p>
       <p>If <span condition="/isFilingStatusMFJ" operator="isFalse">you</span><span condition="/isFilingStatusMFJ" operator="isTrue">you or your spouse</span> contribute to an HSA outside of your payroll contributions in <fg-show path="/taxYear"/>, you can claim a deduction.</p>
       <p><strong>Don't include</strong> amounts that you already included on one of your jobs.</p>
       <p>

@@ -11,10 +11,36 @@
       </Placeholder>
     </Fact>
     <Fact path="/hsaTotalDeductibleAmountMax">
-      <Description>Maximum annual deductible and other out-of-pocket expenses for family. We are agnostic to filing status so double to 17000 and do not take MAGI into account for simplified computation</Description>
+      <Description>Broad return-level HSA contribution ceiling, not an individual eligibility calculation.
+        Rev. Proc. 2025-19 sets the 2026 family contribution limit at $8750. Allow one
+        $1000 age-55 catch-up per filer, or two on a joint return. The estimator does
+        not collect HSA coverage, age 55, eligible months or employer contributions,
+        so users must enter only their deductible amount. The applicable limit may
+        be lower. Do not use the HDHP out-of-pocket ceiling as a contribution limit.</Description>
       <TaxYear>2026</TaxYear>
       <Derived>
-        <Dollar>17000</Dollar>
+        <Add>
+          <Dollar>8750</Dollar>
+          <Dollar>1000</Dollar>
+          <Switch>
+            <Case>
+              <When>
+                <Dependency path="/isFilingStatusMFJ"/>
+              </When>
+              <Then>
+                <Dollar>1000</Dollar>
+              </Then>
+            </Case>
+            <Case>
+              <When>
+                <True/>
+              </When>
+              <Then>
+                <Dollar>0</Dollar>
+              </Then>
+            </Case>
+          </Switch>
+        </Add>
       </Derived>
     </Fact>
     <Fact path="/hsaDeduction">
