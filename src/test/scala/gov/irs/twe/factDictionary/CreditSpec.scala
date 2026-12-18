@@ -14,6 +14,13 @@ class CreditSpec extends AnyFunSuite with TableDrivenPropertyChecks {
   val qss = Enum("qualifiedSurvivingSpouse", "/filingStatusOptions")
   val hoh = Enum("headOfHousehold", "/filingStatusOptions")
 
+  test("ODC qualifying-relative help uses the 2026 gross-income threshold") {
+    // Rev. Proc. 2025-32, section 4.23. This fact supplies help text;
+    // the eligible-dependent count remains a user input.
+    val graph = makeGraphWith(factDictionary)
+    assert(graph.get("/odcDependentGrossIncomeThreshold").value.contains(Dollar("5300")))
+  }
+
   test("test CTC: derives and phaseouts correctly") {
     val dataTable = Table(
       ("status", "agi", "ctcEligibleDependents", "expectedTotalCtc"),

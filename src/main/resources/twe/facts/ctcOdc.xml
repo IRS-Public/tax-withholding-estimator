@@ -137,9 +137,9 @@
     </Fact>
     <Fact path="/odcDependentGrossIncomeThreshold">
       <Description>Dependent income threshold to for odc qualification</Description>
-      <TaxYear>2025</TaxYear>
+      <TaxYear>2026</TaxYear>
       <Derived>
-        <Dollar>5200</Dollar>
+        <Dollar>5300</Dollar>
       </Derived>
     </Fact>
     <Fact path="/maxOdcAmount">
