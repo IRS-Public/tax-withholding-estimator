@@ -1554,19 +1554,19 @@ class UatScenariosSpec extends funsuite.FixtureAnyFunSuite {
     scenario.assertEquals("/tentativeTaxFromTaxableIncome", 29494)
     // Sheet is total tax (income + other taxes) minus refundable credits, not net of SS withheld.
     scenario.assertEquals("/totalTax", 29494)
-    // Sheet do-nothing is jobs + SS + estimated. Leftover $200.14 is Job 2 last-period WH.
-    scenario.assertOffset("/totalWithholdingIfNothingChanged", 22742.86, 200.14)
+    // Sheet do-nothing is jobs + SS + estimated
+    scenario.assertOffset("/totalWithholdingIfNothingChanged", 22742.86, 0.14)
     scenario.assertEquals("/additionalMedicareTax", 0)
     scenario.assertEquals("/selfEmploymentTax", 0)
     scenario.assertEquals("/netInvestmentIncomeTax", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4aWithSplitWithholdingStrategy", 33152)
     scenario.assertEquals(s"/jobs/#${JOB_1_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 292, -8)
+    scenario.assertOffset(s"/jobs/#${JOB_1_ID}/w4Line4cWithSplitWithholdingStrategy", 292, -1)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line3WithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4aWithSplitWithholdingStrategy", 0)
     scenario.assertEquals(s"/jobs/#${JOB_2_ID}/w4Line4bWithSplitWithholdingStrategy", 0)
-    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 232, -6)
+    scenario.assertOffset(s"/jobs/#${JOB_2_ID}/w4Line4cWithSplitWithholdingStrategy", 232, -1)
   }
 
   test("Single, end of year") { td =>
