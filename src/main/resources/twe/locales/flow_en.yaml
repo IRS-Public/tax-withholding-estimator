@@ -1932,6 +1932,10 @@
   h3-63f260: American Opportunity Tax Credit (AOTC)
   p-1a3e61: The AOTC helps offset the cost of tuition, fees, and other expenses for
     the first four years of college.
+  p-6d3d4a: If the student doesn’t have a Social Security number (SSN), or if <span
+    condition="/isFilingStatusMFJ" operator="isFalse">you</span><span condition="/isFilingStatusMFJ"
+    operator="isTrue">both you and your spouse</span> don’t have an SSN, leave this
+    blank.
   p-48ee6d: <modal-link for="modal-aotc-who-can-claim-and-eligible-expenses">Who can
     claim the AOTC and what expenses qualify?</modal-link>
   /qualifyingStudents:
@@ -2130,13 +2134,20 @@
   modal-aotc-who-can-claim-and-eligible-expenses:
     heading: Who can claim the American Opportunity Tax Credit (AOTC) and what expenses
       qualify?
-    p-a7fc1e: 'To claim the AOTC, you, your spouse, or a dependent must:'
+    p-b12cd7: 'To claim the AOTC, the student must:'
     ul-0:
+      li-36dd58: Be you, your spouse, and/or your dependent
       li-c490a5: Be in the first 4 years of higher education
       li-fad0e9: Enroll at least half-time to pursue a degree or credential
+      li-186daf: Have a Social Security number (SSN) valid for work
+    p-894faf: 'To claim the AOTC, <span condition="/isFilingStatusMFJ" operator="isFalse">you</span><span
+      condition="/isFilingStatusMFJ" operator="isTrue">either you or your spouse</span>
+      must:'
+    ul-1:
+      li-9fb6d1: Have an SSN valid for work
     p-7f6a17: 'You can claim up to <fg-show path="/maxAotcPerQualifyingStudent"/>
       per student, including:'
-    ul-1:
+    ul-2:
       li-fb3acc: 100% of the first $2,000 in expenses
       li-1fae55: 25% of the next $2,000 in expenses
     p-378fe5: <a target="_blank" rel="noreferrer" class="usa-link" href="https://www.irs.gov/credits-deductions/individuals/qualified-ed-expenses">Expenses</a>
@@ -2152,8 +2163,9 @@
       more about the AOTC.</a>
   modal-llc-who-can-claim:
     heading: Who can claim the Lifetime Learning Credit (LLC)?
-    p-f5b472: 'To claim the LLC, you, your spouse, or a dependent must:'
+    p-844f33: 'To claim the LLC, the student must:'
     ul-0:
+      li-36dd58: Be you, your spouse, and/or your dependent
       li-a144eb: Pay tuition or fees for college courses, professional certifications,
         or job skill trainings
       li-28656d: Enroll or take courses at an <a target="_blank" rel="noreferrer"
@@ -2161,6 +2173,12 @@
         educational institution</a>
       li-cdf538: Enroll in one or more courses for an academic period in <fg-show
         path="/taxYear"/>
+      li-186daf: Have a Social Security number (SSN) valid for work
+    p-c26c5c: 'To claim the LLC, <span condition="/isFilingStatusMFJ" operator="isFalse">you</span><span
+      condition="/isFilingStatusMFJ" operator="isTrue">either you or your spouse</span>
+      must:'
+    ul-1:
+      li-9fb6d1: Have an SSN valid for work
     p-52848c: You can claim up to 20% of the first $10,000 in expenses and a maximum
       of <fg-show path="/maxLlcAmountForTaxYear"/> per federal tax return. You may
       claim expenses paid by you, your spouse, your dependent, or a third party.

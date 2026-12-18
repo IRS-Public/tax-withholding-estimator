@@ -35,6 +35,7 @@ class YamlValidatorSpec extends AnyFunSpec {
     "/additional-deductions.p-13d235",
     "/additional-deductions./wantsDerivedQBIDeduction.question",
     "/additional-deductions./qBIDeductionOverrideAmount.question",
+    "/credits.p-dbcaea",
   )
   private val ignoredAttributeValues = Set("href")
 

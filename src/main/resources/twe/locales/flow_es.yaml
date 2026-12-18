@@ -1366,6 +1366,7 @@
     hint: (máximo <fg-show path="/retirementSavingsContributionsMaximumAmount"/>)
   h3-63f260: Crédito de la oportunidad estadounidense (AOTC)
   p-1a3e61: El AOTC ayuda a compensar el costo de la matrícula, cuotas y otros gastos durante los primeros cuatro años de la universidad.
+  p-6d3d4a: Si el estudiante no tiene un número de Seguro Social (SSN), o si <span condition="/isFilingStatusMFJ" operator="isFalse">tú no tienes</span><span condition="/isFilingStatusMFJ" operator="isTrue">tú y tu esposo(a) no tienen</span> un SSN, deja esta casilla en blanco.
   p-48ee6d: <modal-link for="modal-aotc-who-can-claim-and-eligible-expenses">¿Quién puede reclamar el crédito de AOTC y qué tipos de gastos califican?</modal-link>
   /qualifyingStudents:
     question: Número de estudiantes universitarios
@@ -1373,7 +1374,7 @@
     question: Monto estimado de costos o matrícula universitaria en el <fg-show path="/taxYear"/>
     hint: (máximo <fg-show path="/maxAotcAdjustedQualifiedExpenseCap"/> por estudiante)
   h3-5869f0: Crédito vitalicio de educación (LLC)
-  p-dbcaea: El LLC ayuda a compensar el costo de cursos universitarios, certificaciones profesionales y capacitaciónes para habilidades laborales. No puedes reclamar el AOTC y el LLC para el mismo estudiante.
+  p-dbcaea: El LLC ayuda a compensar el costo de cursos universitarios, certificaciones profesionales y capacitaciónes para habilidades laborales. <span condition="/isFilingStatusMFJ" operator="isFalse">No puedes</span><span condition="/isFilingStatusMFJ" operator="isTrue">No pueden</span> reclamar el AOTC y el LLC para el mismo estudiante.
   p-4e793b: <modal-link for="modal-llc-who-can-claim">¿Quién puede reclamar el LLC?</modal-link>
   /llcQualifiedEducationExpenses:
     question: Monto estimado de costos o matrícula universitaria en el <fg-show path="/taxYear"/>
@@ -1496,12 +1497,17 @@
     p-b7566d: <a target="_blank" rel="noreferrer" class="usa-link" href="https://www.irs.gov/es/taxtopics/tc610">Conoce más sobre el crédito del ahorrador.</a>
   modal-aotc-who-can-claim-and-eligible-expenses:
     heading: ¿Quién puede reclamar el crédito de la oportunidad estadounidense (AOTC) y qué tipos de gastos califican?
-    p-a7fc1e: "Para reclamar el AOTC, tú, tu esposo(a) o tu dependiente debe:"
+    p-b12cd7: "Para reclamar el AOTC, el estudiante debe:"
     ul-0:
+      li-36dd58: Estar tú, tu esposo(a) o tu dependiente
       li-c490a5: Estar en los primeros 4 años de educación superior
       li-fad0e9: Estar inscrito por lo menos a medio-tiempo para una credencial o grado
-    p-7f6a17: 'Puedes reclamar hasta <fg-show path="/maxAotcPerQualifyingStudent"/> por cada estudiante, incluyendo:'
+      li-186daf: Tener un número de Seguro Social (SSN) válido para trabajar
+    p-894faf: 'Para reclamar el AOTC, <span condition="/isFilingStatusMFJ" operator="isFalse">tú o tu esposo(a)</span><span condition="/isFilingStatusMFJ" operator="isTrue">tú o tu esposo(a)</span>:'
     ul-1:
+      li-9fb6d1: Tener un SSN válido para trabajar
+    p-7f6a17: 'Puedes reclamar hasta <fg-show path="/maxAotcPerQualifyingStudent"/> por cada estudiante, incluyendo:'
+    ul-2:
       li-fb3acc: 100% de los primeros $2,000 en gastos
       li-1fae55: 25% de los siguientes $2,000 en gastos
     p-378fe5: <a target="_blank" rel="noreferrer" class="usa-link" href="https://www.irs.gov/credits-deductions/individuals/qualified-ed-expenses">Los gastos educativos (en inglés)</a> incluyen matrículas, costos, libros, materiales y otros. Puedes reclamar gastos hechos por ti, tu esposo(a), tu dependiente o un tercero.
@@ -1512,11 +1518,16 @@
     p-cdec1c: <a target="_blank" rel="noreferrer" class="usa-link" href="https://www.irs.gov/credits-deductions/individuals/education-credits-aotc-and-llc">Conoce más sobre el AOTC (en inglés).</a>
   modal-llc-who-can-claim:
     heading: ¿Quién puede reclamar el crédito vitalicio de educación (LLC)?
-    p-f5b472: "Para reclamar el LLC, tú, tu esposo(a) o tu dependiente deben:"
+    p-844f33: "Para reclamar el LLC, el estudiante deben:"
     ul-0:
+      li-36dd58: Estar tú, tu esposo(a) o tu dependiente
       li-a144eb: Pagar matrícula o costos por cursos universitarios, certificaciones profesionales o capacitaciones de habilidades laborales
       li-28656d: Inscribirse o tomar clases en <a target="_blank" rel="noreferrer" class="usa-link" href="https://www.irs.gov/credits-deductions/individuals/eligible-educational-institution">una institución educativa elegible (en inglés)</a>
       li-cdf538: Inscribirse en uno o más cursos en un periodo académico del <fg-show path="/taxYear"/>
+      li-186daf: Tener un número de Seguro Social (SSN) válido para trabajar
+    p-c26c5c: 'Para reclamar el LLC, <span condition="/isFilingStatusMFJ" operator="isFalse">tú o tu esposo(a)</span><span condition="/isFilingStatusMFJ" operator="isTrue">tú o tu esposo(a)</span>:'
+    ul-1:
+      li-9fb6d1: Tener un SSN válido para trabajar
     p-52848c: Puedes reclamar hasta el 20% de los primeros $10,000 en gastos y un máximo de <fg-show path="/maxLlcAmountForTaxYear"/> por declaración de impuesto federal. Puedes reclamar gastos hechos por ti, tu esposo(a), tu dependiente o una tercera parte.
     p-839872: No puedes reclamar el Crédito de la oportunidad estadounidense y el LLC para el mismo estudiante.
     p-24b934: <strong>Cómo revisar si reclamaste este crédito el año pasado</strong>
