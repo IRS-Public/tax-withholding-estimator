@@ -1719,10 +1719,10 @@
     question: Does your spouse plan to take the additional senior deduction?
     hint: Select &quot;No&quot; if they don't have a Social Security number.
   h3-8e5d10: Qualified business income (QBI)
-  p-2a6643: |-
+  p-273c99: |-
     If you <span condition="/isFilingStatusMFJ" operator="isTrue"> or your spouse</span>
             own a partnership, S-corporation, or are self employed, you may be able to claim a
-            deduction if you have QBI in <fg-show path="/lastTaxYear"/>.
+            deduction if you have QBI in <fg-show path="/taxYear"/>.
             This deduction may be reduced or eliminated for some service businesses.
   p-c43979: |-
     <strong>
@@ -1809,19 +1809,19 @@
         as car loan interest?</modal-link>
   modal-qbi-when:
     heading: When should I enter a different amount?
-    p-3c9516: |-
-      If you don't own or operate a trade or business, you may want to enter $0 for the Qualified
+    p-677913: |-
+      If you don't own and operate a trade or business, you may want to enter $0 for the Qualified
                 Business Income (QBI) deduction.
-    p-51c6e8: |-
-      If your adjusted gross income will be greater than <fg-show path="/qbiPhaseInThreshold"/>
+    p-8c217c: |-
+      If your adjusted gross income will be greater than <fg-show path="/qbiPhaseInThreshold"/>,
                 you may want to enter a different amount.
-    p-2fc10f: |-
+    p-3fff64: |-
       Calculate your QBI deduction using
                 <a target="_blank" rel="noreferrer" href="https://www.irs.gov/forms-pubs/about-form-8995">Form 8995-A</a>.
                 You can also use the QBI deduction you claimed last year as an estimate. You'll find it
-                on line 13a of your <fg-show path="/previousTaxYear"/> Form 1040.
-    p-5285cf: <a target="_blank" rel="noreferrer" href="https://www.irs.gov/newsroom/qualified-business-income-deduction"
-      class="usa-link">Learn more about QBI. <span class="usa-sr-only">(opens in a
+                on line 13a of your <fg-show path="/lastTaxYear"/> Form 1040 federal tax return.
+    p-6e5212: <a target="_blank" rel="noreferrer" href="https://www.irs.gov/newsroom/qualified-business-income-deduction"
+      class="usa-link">Learn more about QBI.<span class="usa-sr-only">(opens in a
       new tab)</span></a>
   modal-non-itemizer-charitable-contribution:
     heading: What counts as cash charitable contributions?
